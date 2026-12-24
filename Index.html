@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOVT JOB SEEKER — Free Exam Prep Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Bengali', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090B',
+              900: '#111113',
+              850: '#18181B',
+              800: '#27272A',
+            },
+            canvas: {
+              light: '#F8F8F5',
+              card: '#FFFFFF',
+            },
+            cobalt: {
+              DEFAULT: '#2563EB',
+              soft: '#EFF6FF',
+            },
+            emeraldbrand: {
+              DEFAULT: '#059669',
+              soft: '#ECFDF5',
+            },
+            crimson: {
+              DEFAULT: '#C41E2A',
+              soft: '#FEF2F2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #F8F8F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F1EC;
+      --border: #E5E5DF;
+      --text: #111113;
+      --text-muted: #5C5C66;
+      --dot: rgba(17, 17, 19, 0.06);
+    }
+    html.dark {
+      --bg: #09090B;
+      --surface: #121215;
+      --surface-muted: #1A1A1E;
+      --border: #27272A;
+      --text: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --dot: rgba(255, 255, 255, 0.045);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .dot-bg {
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .surface-card:hover {
+      border-color: rgba(37, 99, 235, 0.38);
+    }
+    html.dark .surface-card:hover {
+      border-color: rgba(96, 165, 250, 0.38);
+    }
+    .surface-muted {
+      background-color: var(--surface-muted);
+    }
+    .border-subtle {
+      border-color: var(--border);
+    }
+    .text-muted {
+      color: var(--text-muted);
+    }
+    .fade-in {
+      animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-pill-active {
+      background-color: #111113;
+      color: #FFFFFF;
+    }
+    html.dark .nav-pill-active {
+      background-color: #FFFFFF;
+      color: #111113;
+    }
+    .tab-underline {
+      position: relative;
+    }
+    .tab-underline.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -1px; height: 2px;
+      background-color: #2563EB;
+      border-radius: 9999px;
+    }
+    @media (max-width: 768px) {
+      .main-content-pad { padding-bottom: 5.5rem; }
+    }
+  </style>
+</head>
+<body class="dot-bg min-h-screen antialiased">
+
+  <!-- TOP NAVIGATION (Desktop + Mobile Compact) -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[color:var(--bg)]/85 border-b border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brandBtn" class="flex items-center gap-2.5 text-left group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm group-hover:scale-105 transition-transform">GJ</span>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-[15px] tracking-tight">GOVT JOB SEEKER</div>
+          <div class="text-[11px] text-muted font-medium">@cglseeker · Free Portal</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full border border-subtle bg-[color:var(--surface)]" id="desktopNav" aria-label="Primary Navigation">
+        <button data-view="home" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Home</button>
+        <button data-view="mocks" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Mocks</button>
+        <button data-view="notes" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Notes</button>
+        <button data-view="blog" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Blog</button>
+        <button data-view="pdfs" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">PDFs</button>
+        <button data-view="notifications" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Alerts</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="globalSearchBtn" title="Search portal" class="w-9 h-9 rounded-xl border border-subtle bg-[color:var(--surface)] flex items-center justify-center text-muted hover:text-[color:var(--text)] transition-colors" aria-label="Search">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button id="themeToggleBtn" title="Toggle premium light/dark skin" class="w-9 h-9 rounded-xl border border-subtle bg-[color:var(--surface)] flex items-center justify-center text-muted hover:text-[color:var(--text)] transition-colors" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="accountNavBtn" data-view="account" class="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-subtle bg-[color:var(--surface)] hover:border-cobalt/50 transition-colors">
+          <span id="headerAvatar" class="w-7 h-7 rounded-full bg-cobalt text-white text-xs font-bold flex items-center justify-center">G</span>
+          <span id="headerUserName" class="text-xs font-semibold max-w-[96px] truncate">Sign In</span>
+        </button>
+        <button id="mobileMenuBtn" class="lg:hidden w-9 h-9 rounded-xl border border-subtle bg-[color:var(--surface)] flex items-center justify-center text-muted hover:text-[color:var(--text)]" aria-label="More menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-DOWN MENU (for Blog / PDFs / Account / Theme) -->
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-[color:var(--surface)] border-l border-subtle p-5 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <div class="font-bold text-sm tracking-tight">GOVT JOB SEEKER</div>
+          <button id="closeMobileDrawerBtn" class="w-8 h-8 rounded-lg surface-muted flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="space-y-1" id="mobileDrawerNav">
+          <button data-view="home" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="home" class="w-4 h-4"></i> Home</button>
+          <button data-view="mocks" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="clipboard-check" class="w-4 h-4"></i> Mock Tests & Analysis</button>
+          <button data-view="notes" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="book-open" class="w-4 h-4"></i> Study Notes</button>
+          <button data-view="blog" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="newspaper" class="w-4 h-4"></i> Blog & Strategy</button>
+          <button data-view="pdfs" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="file-down" class="w-4 h-4"></i> Free PDF Library</button>
+          <button data-view="notifications" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="bell-ring" class="w-4 h-4"></i> Exam Notifications</button>
+          <button data-view="account" class="mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left"><i data-lucide="user-circle" class="w-4 h-4"></i> My Account</button>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-subtle space-y-2">
+        <a href="https://t.me/cglseeker" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-cobalt text-white text-xs font-semibold">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i> Join Telegram @cglseeker
+        </a>
+        <div class="text-[11px] text-center text-muted">100% Free Forever · Desktop & Mobile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="appRoot" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 main-content-pad min-h-[75vh]"></main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-subtle mt-14 mb-16 lg:mb-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+      <div>
+        <span class="font-bold text-[color:var(--text)]">GOVT JOB SEEKER</span> · Free preparation hub for SSC CGL, WBPSC Clerkship, WBCS & RRB aspirants.
+        <div class="mt-1">Note: Sample mocks, PDFs, and exam alerts are pre-loaded as a ready-to-customize free portal template. Always verify official dates on respective board websites.</div>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="https://t.me/cglseeker" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt font-medium flex items-center gap-1"><i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram</a>
+        <a href="https://instagram.com/cglseeker" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt font-medium flex items-center gap-1"><i data-lucide="instagram" class="w-3.5 h-3.5"></i> @cglseeker</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM NAV -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[color:var(--surface)]/95 backdrop-blur-xl border-t border-subtle px-2 py-1.5" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-view="home" class="btm-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-0.5"><i data-lucide="home" class="w-4 h-4"></i>Home</button>
+      <button data-view="mocks" class="btm-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-0.5"><i data-lucide="clipboard-check" class="w-4 h-4"></i>Mocks</button>
+      <button data-view="notes" class="btm-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-0.5"><i data-lucide="book-open" class="w-4 h-4"></i>Notes</button>
+      <button data-view="notifications" class="btm-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-0.5"><i data-lucide="bell" class="w-4 h-4"></i>Alerts</button>
+      <button data-view="account" class="btm-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-0.5"><i data-lucide="user" class="w-4 h-4"></i>Account</button>
+    </div>
+  </nav>
+
+  <!-- UNIVERSAL MODAL / DRAWER -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+    <div id="modalBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div id="modalPanel" class="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[color:var(--surface)] border border-subtle rounded-2xl shadow-2xl fade-in">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b border-subtle bg-[color:var(--surface)]/95 backdrop-blur-md">
+        <h3 id="modalTitle" class="font-bold text-base truncate pr-3">Details</h3>
+        <button id="modalCloseBtn" class="w-8 h-8 rounded-lg surface-muted flex items-center justify-center hover:opacity-80 shrink-0" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="searchOverlay" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4">
+    <div id="searchBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-xl bg-[color:var(--surface)] border border-subtle rounded-2xl shadow-2xl overflow-hidden fade-in">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-subtle">
+        <i data-lucide="search" class="w-4 h-4 text-muted shrink-0"></i>
+        <input id="globalSearchInput" type="text" placeholder="Search mocks, notes, PDFs, blog posts, exam alerts..." class="w-full bg-transparent text-sm outline-none placeholder:text-muted" />
+        <button id="closeSearchBtn" class="text-xs px-2 py-1 rounded-md surface-muted text-muted font-medium">ESC</button>
+      </div>
+      <div id="globalSearchResults" class="max-h-80 overflow-y-auto p-3 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // =========================================================================
+    // STORAGE (Safe try/catch wrapper)
+    // =========================================================================
+    const STORAGE_KEY = 'gjs_portal_state_v1';
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: 'light',
+        user: {
+          signedIn: false,
+          name: 'Aspirant',
+          email: '',
+          targetExam: 'SSC CGL',
+          dailyGoal: 2
+        },
+        attempts: [], // { id, mockId, mockTitle, exam, date, score, maxScore, correct, wrong, skipped, accuracy, timeTakenSec, answers, sectionStats }
+        bookmarks: { notes: [], blogs: [], alerts: [] },
+        completedNotes: [],
+        downloadedPdfs: []
+      };
+    }
+    let store = loadStore();
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // CURATED DATA (Mocks, Notes, Blog, PDFs, Exam Notifications)
+    // =========================================================================
+    const MOCK_TESTS = [
+      {
+        id: 'mock-wbpsc-mini-1',
+        title: 'WBPSC Clerkship Prelims — Mini Mock 01',
+        exam: 'WBPSC',
+        category: 'Mini Mock',
+        durationMin: 10,
+        marksPerQ: 1,
+        negative: 0.25,
+        difficulty: 'Moderate',
+        badge: 'Popular',
+        description: 'Balanced 8-question drill covering Arithmetic, English Grammar, and West Bengal GK with instant negative-marking analysis.',
+        questions: [
+          {
+            id: 'q1', section: 'Quant',
+            text: 'A shopkeeper buys an article for ₹800 and sells it at a 15% profit. What is the selling price?',
+            options: ['₹900', '₹920', '₹940', '₹960'],
+            answer: 1,
+            explanation: '15% of 800 = (15/100) × 800 = ₹120. Selling Price = 800 + 120 = ₹920.'
+          },
+          {
+            id: 'q2', section: 'Quant',
+            text: 'If A can finish a work in 12 days and B can finish it in 24 days, in how many days will they complete it together?',
+            options: ['6 days', '8 days', '9 days', '10 days'],
+            answer: 1,
+            explanation: 'Combined rate = 1/12 + 1/24 = 3/24 = 1/8 work per day. So together they take 8 days.'
+          },
+          {
+            id: 'q3', section: 'English',
+            text: 'Choose the correct preposition: "She is proficient ___ Mathematics."',
+            options: ['at', 'in', 'with', 'on'],
+            answer: 1,
+            explanation: 'The standard idiomatic preposition after "proficient" is "in" (proficient in a subject/skill).'
+          },
+          {
+            id: 'q4', section: 'English',
+            text: 'Select the synonym of "CANDID".',
+            options: ['Secretive', 'Frank', 'Cruel', 'Indifferent'],
+            answer: 1,
+            explanation: '"Candid" means truthful, straightforward, and frank.'
+          },
+          {
+            id: 'q5', section: 'GK & GS',
+            text: 'Which river is famously known as the "Sorrow of Bengal"?',
+            options: ['Teesta', 'Hooghly', 'Damodar', 'Rupnarayan'],
+            answer: 2,
+            explanation: 'The Damodar River was historically called the Sorrow of Bengal due to devastating floods in the plains before the DVC project.'
+          },
+          {
+            id: 'q6', section: 'GK & GS',
+            text: 'Which Article of the Indian Constitution deals with the Right to Equality before the law?',
+            options: ['Article 14', 'Article 19', 'Article 21', 'Article 32'],
+            answer: 0,
+            explanation: 'Article 14 guarantees equality before the law and equal protection of the laws within the territory of India.'
+          },
+          {
+            id: 'q7', section: 'Quant',
+            text: 'The average of five consecutive odd numbers is 27. What is the largest number?',
+            options: ['29', '31', '33', '35'],
+            answer: 1,
+            explanation: 'For consecutive odd numbers, the average equals the middle (3rd) number = 27. So numbers are 23, 25, 27, 29, 31. Largest = 31.'
+          },
+          {
+            id: 'q8', section: 'GK & GS',
+            text: 'Where is the headquarters of Eastern Railway located?',
+            options: ['Howrah', 'Asansol', 'Kolkata', 'Malda'],
+            answer: 2,
+            explanation: 'The headquarters of the Eastern Railway zone of Indian Railways is at Fairlie Place, Kolkata.'
+          }
+        ]
+      },
+      {
+        id: 'mock-ssc-cgl-tier1-1',
+        title: 'SSC CGL Tier-I — Speed Sectional Drill',
+        exam: 'SSC CGL',
+        category: 'Sectional',
+        durationMin: 12,
+        marksPerQ: 2,
+        negative: 0.5,
+        difficulty: 'High',
+        badge: 'New',
+        description: 'High-accuracy speed test with SSC +2 / -0.50 marking across Quantitative Aptitude, Reasoning, English, and Static GK.',
+        questions: [
+          {
+            id: 's1', section: 'Quant',
+            text: 'If x + 1/x = 5, what is the value of x² + 1/x²?',
+            options: ['21', '23', '25', '27'],
+            answer: 1,
+            explanation: 'Using identity: x² + 1/x² = (x + 1/x)² - 2 = 5² - 2 = 25 - 2 = 23.'
+          },
+          {
+            id: 's2', section: 'Quant',
+            text: 'A train 150 m long passes a pole in 15 seconds. What is its speed in km/h?',
+            options: ['32 km/h', '36 km/h', '40 km/h', '45 km/h'],
+            answer: 1,
+            explanation: 'Speed = 150 / 15 = 10 m/s. Convert to km/h: 10 × (18/5) = 36 km/h.'
+          },
+          {
+            id: 's3', section: 'Reasoning',
+            text: 'Find the missing number in the series: 3, 7, 15, 31, ?',
+            options: ['57', '61', '63', '65'],
+            answer: 2,
+            explanation: 'Pattern is ×2 + 1 each step: 3×2+1=7, 7×2+1=15, 15×2+1=31, 31×2+1=63.'
+          },
+          {
+            id: 's4', section: 'Reasoning',
+            text: 'If CAT is coded as 24 and DOG is coded as 26 (using A=1...Z=26), what is the code for BAT?',
+            options: ['21', '22', '23', '24'],
+            answer: 2,
+            explanation: 'Sum of positional values: B(2) + A(1) + T(20) = 23.'
+          },
+          {
+            id: 's5', section: 'English',
+            text: 'One-word substitution: "A person who knows many languages."',
+            options: ['Polyglot', 'Linguist', 'Philanthropist', 'Pedant'],
+            answer: 0,
+            explanation: 'A polyglot is someone who speaks or knows several languages.'
+          },
+          {
+            id: 's6', section: 'English',
+            text: 'Identify the correctly spelt word.',
+            options: ['Accomodation', 'Accommodation', 'Acommodation', 'Accommodetion'],
+            answer: 1,
+            explanation: '"Accommodation" has double C and double M.'
+          },
+          {
+            id: 's7', section: 'GK & GS',
+            text: 'Which amendment of the Indian Constitution is known as the "Mini-Constitution"?',
+            options: ['40th Amendment', '42nd Amendment', '44th Amendment', '73rd Amendment'],
+            answer: 1,
+            explanation: 'The 42nd Constitutional Amendment Act (1976) introduced sweeping changes including Socialist, Secular, and Integrity in the Preamble.'
+          },
+          {
+            id: 's8', section: 'GK & GS',
+            text: 'What is the SI unit of electric resistance?',
+            options: ['Volt', 'Ampere', 'Ohm', 'Watt'],
+            answer: 2,
+            explanation: 'The SI unit of electrical resistance is the Ohm (Ω).'
+          }
+        ]
+      },
+      {
+        id: 'mock-wbcs-gs-1',
+        title: 'WBCS Prelims — Indian History & Polity Pack',
+        exam: 'WBCS',
+        category: 'PYQ Drill',
+        durationMin: 8,
+        marksPerQ: 1,
+        negative: 0.33,
+        difficulty: 'Moderate',
+        badge: 'PYQ',
+        description: 'Targeted revision mock on Modern History, Indian National Movement, and Constitutional Articles.',
+        questions: [
+          {
+            id: 'w1', section: 'History',
+            text: 'Who founded the "Atmiya Sabha" in Calcutta in 1815?',
+            options: ['Swami Vivekananda', 'Raja Ram Mohan Roy', 'Ishwar Chandra Vidyasagar', 'Devendranath Tagore'],
+            answer: 1,
+            explanation: 'Raja Ram Mohan Roy founded the Atmiya Sabha in 1815 to promote monotheistic reforms.'
+          },
+          {
+            id: 'w2', section: 'History',
+            text: 'The Partition of Bengal came into effect in which year?',
+            options: ['1903', '1905', '1907', '1911'],
+            answer: 1,
+            explanation: 'Lord Curzon enacted the Partition of Bengal on 16 October 1905.'
+          },
+          {
+            id: 'w3', section: 'Polity',
+            text: 'Who appoints the Chief Election Commissioner of India?',
+            options: ['Prime Minister', 'President', 'Chief Justice of India', 'Parliament'],
+            answer: 1,
+            explanation: 'The President of India appoints the Chief Election Commissioner under Article 324.'
+          },
+          {
+            id: 'w4', section: 'Polity',
+            text: 'Money Bills can be introduced only in which House of Parliament?',
+            options: ['Rajya Sabha', 'Lok Sabha', 'Either House', 'Joint Sitting'],
+            answer: 1,
+            explanation: 'Under Article 109 and 110, a Money Bill can only be introduced in the Lok Sabha with the President’s recommendation.'
+          },
+          {
+            id: 'w5', section: 'Geography',
+            text: 'Which is the highest peak in West Bengal?',
+            options: ['Falut', 'Sandakphu', 'Tiger Hill', 'Rishila'],
+            answer: 1,
+            explanation: 'Sandakphu (3,636 m) on the Singalila Ridge is the highest point in West Bengal.'
+          },
+          {
+            id: 'w6', section: 'History',
+            text: 'The Battle of Plassey was fought in which year?',
+            options: ['1757', '1761', '1764', '1773'],
+            answer: 0,
+            explanation: 'The Battle of Plassey was fought on 23 June 1757 between the British East India Company and Siraj-ud-Daulah.'
+          }
+        ]
+      },
+      {
+        id: 'mock-rrb-ntpc-1',
+        title: 'RRB NTPC — General Science & Reasoning',
+        exam: 'RRB',
+        category: 'Sectional',
+        durationMin: 8,
+        marksPerQ: 1,
+        negative: 0.33,
+        difficulty: 'Easy',
+        badge: 'Fast',
+        description: 'Quick-fire science and logic questions built for high strike-rate revision between study blocks.',
+        questions: [
+          {
+            id: 'r1', section: 'Science',
+            text: 'Which gas is most abundant in Earth’s atmosphere?',
+            options: ['Oxygen', 'Nitrogen', 'Carbon Dioxide', 'Argon'],
+            answer: 1,
+            explanation: 'Nitrogen makes up roughly 78% of Earth’s atmosphere.'
+          },
+          {
+            id: 'r2', section: 'Science',
+            text: 'Which organ in the human body produces bile?',
+            options: ['Pancreas', 'Liver', 'Stomach', 'Gallbladder'],
+            answer: 1,
+            explanation: 'The liver produces bile; the gallbladder stores and concentrates it.'
+          },
+          {
+            id: 'r3', section: 'Reasoning',
+            text: 'Pointing to a photo, Riya said, "He is the son of my grandfather’s only son." How is the man related to Riya?',
+            options: ['Father', 'Brother', 'Uncle', 'Cousin'],
+            answer: 1,
+            explanation: 'Grandfather’s only son = Riya’s father. Son of Riya’s father = Riya’s brother.'
+          },
+          {
+            id: 'r4', section: 'Science',
+            text: 'Chemical formula of Baking Soda is:',
+            options: ['Na₂CO₃', 'NaHCO₃', 'NaOH', 'CaCO₃'],
+            answer: 1,
+            explanation: 'Baking soda is sodium bicarbonate (NaHCO₃).'
+          },
+          {
+            id: 'r5', section: 'GK & GS',
+            text: 'Which planet is known as the Red Planet?',
+            options: ['Venus', 'Mars', 'Jupiter', 'Saturn'],
+            answer: 1,
+            explanation: 'Mars appears reddish due to iron oxide (rust) on its surface.'
+          },
+          {
+            id: 'r6', section: 'Reasoning',
+            text: 'Find the odd one out: 16, 25, 36, 48, 64.',
+            options: ['16', '25', '48', '64'],
+            answer: 2,
+            explanation: 'All except 48 are perfect squares (4², 5², 6², 8²).'
+          }
+        ]
+      }
+    ];
+
+    const STUDY_NOTES = [
+      {
+        id: 'note-quant-ratio',
+        title: 'Profit, Loss & Discount — Core Formula Sheet',
+        exam: 'SSC CGL',
+        subject: 'Quant',
+        readTime: '4 min',
+        updated: 'Dec 2026',
+        summary: 'Zero-confusion rules for Markup, Successive Discount, and Dishonest Shopkeeper problems.',
+        keyFormula: 'Net Discount (%) = a + b − (a × b) / 100',
+        sections: [
+          { heading: '1. Base Rule (Never Mix CP & MP)', body: 'Profit and loss percentages are always calculated on Cost Price (CP) unless explicitly stated on SP. Discount is always calculated on Marked Price (MP).' },
+          { heading: '2. Direct CP to MP Ratio', body: 'When both Discount (d%) and Profit (p%) are given in the same problem, use the golden ratio: CP / MP = (100 − d) / (100 + p). This skips two unnecessary intermediate equations.' },
+          { heading: '3. Successive Discounts Shortcut', body: 'For two discounts a% and b%, the single equivalent discount is a + b − (ab / 100). Example: 20% and 10% = 20 + 10 − 2 = 28% (never 30%).' },
+          { heading: 'Memory Cue (বাংলা)', body: 'CP-এর ওপর লাভ/ক্ষতি, আর MP-এর ওপর ছাড় — এই দুটো বেস কখনো গুলিয়ে ফেলবেন না।' }
+        ]
+      },
+      {
+        id: 'note-wb-geo',
+        title: 'West Bengal Rivers & Physical Divisions',
+        exam: 'WBPSC',
+        subject: 'WB Special',
+        readTime: '5 min',
+        updated: 'Dec 2026',
+        summary: 'North Bengal vs. South Bengal river groups, origins, and high-yield Clerkship/WBCS facts.',
+        keyFormula: 'Highest Peak: Sandakphu (3,636 m) · Singalila Ridge',
+        sections: [
+          { heading: '1. Snow-fed North Bengal Rivers', body: 'Teesta, Torsa, Jaldhaka, Mahananda, and Sankosh originate in the Himalayas and remain perennial throughout the year.' },
+          { heading: '2. Rain-fed Plateau Rivers', body: 'Damodar, Ajay, Mayurakshi, Kangsabati, and Subarnarekha flow eastward from the Chotanagpur Plateau and fluctuate sharply with the monsoon.' },
+          { heading: '3. Essential Exam Identifiers', body: 'Damodar is historically the Sorrow of Bengal; Teesta originates from Zemu Glacier region in Sikkim; the Hooghly-Bhagirathi forms the vital estuarine port corridor.' }
+        ]
+      },
+      {
+        id: 'note-polity-articles',
+        title: 'Fundamental Rights (Articles 12–35) Quick Map',
+        exam: 'SSC CGL',
+        subject: 'Polity',
+        readTime: '6 min',
+        updated: 'Dec 2026',
+        summary: 'Clean 6-group structure with exact Article spans and Writ types under Article 32.',
+        keyFormula: 'Heart & Soul of Constitution → Article 32 (Dr. B.R. Ambedkar)',
+        sections: [
+          { heading: '1. The Six Fundamental Rights', body: 'Equality (14–18), Freedom (19–22), Against Exploitation (23–24), Freedom of Religion (25–28), Cultural & Educational (29–30), Constitutional Remedies (32).' },
+          { heading: '2. Five Writs (Article 32 & 226)', body: 'Habeas Corpus (produce the body), Mandamus (command to public official), Prohibition (higher court stops lower), Certiorari (quash/transfer order), Quo Warranto (by what authority).' },
+          { heading: '3. High-Frequency Exception', body: 'Articles 20 and 21 cannot be suspended even during a National Emergency (44th Amendment, 1978).' }
+        ]
+      },
+      {
+        id: 'note-eng-prepositions',
+        title: 'Fixed Prepositions — Top 20 Exam Pairs',
+        exam: 'WBPSC',
+        subject: 'English',
+        readTime: '4 min',
+        updated: 'Dec 2026',
+        summary: 'Stop losing easy +1 marks on fill-in-the-blank questions with crisp usage pairs.',
+        keyFormula: 'Abide BY · Accused OF · Proficient IN · Senior TO',
+        sections: [
+          { heading: '1. Comparison Adjectives Ending in -ior', body: 'Senior, junior, superior, inferior, prior, and prefer always take "to" (never "than"). Example: He is junior to me.' },
+          { heading: '2. Verbs with Fixed Prepositions', body: 'Abstain from, comply with, insist on, refrain from, cope with (never "cope up with"), congratulate on.' },
+          { heading: '3. Cause vs. Means', body: 'Die OF a disease (malaria, cancer), die FROM a cause (hunger, overwork), die IN battle.' }
+        ]
+      },
+      {
+        id: 'note-history-1857',
+        title: 'Revolt of 1857 — Leaders & Centres Table',
+        exam: 'WBCS',
+        subject: 'History',
+        readTime: '3 min',
+        updated: 'Dec 2026',
+        summary: 'One-glance revision card mapping every major centre, Indian leader, and British suppressor.',
+        keyFormula: 'Immediate Trigger: Greased cartridges (Enfield rifle) · Barrackpore & Meerut',
+        sections: [
+          { heading: 'Delhi & Kanpur', body: 'Delhi: Bahadur Shah II & Bakht Khan (Nicholson/Hudson). Kanpur: Nana Saheb & Tantia Tope (Colin Campbell).' },
+          { heading: 'Lucknow & Jhansi', body: 'Lucknow: Begum Hazrat Mahal (Colin Campbell). Jhansi: Rani Lakshmibai (Hugh Rose).' },
+          { heading: 'Bihar & Bareilly', body: 'Jagdishpur (Bihar): Kunwar Singh (William Taylor). Bareilly: Khan Bahadur Khan.' }
+        ]
+      }
+    ];
+
+    const BLOG_POSTS = [
+      {
+        id: 'blog-wbpsc-plan',
+        title: 'How to Target 75+ Safely in WBPSC Clerkship Prelims',
+        category: 'Strategy',
+        readTime: '5 min read',
+        date: 'Dec 22, 2026',
+        excerpt: 'A calm, realistic split across English, Arithmetic, and GK — plus how to analyze every mock instead of chasing test counts.',
+        content: [
+          'Most aspirants take dozens of mocks but never spend 30 minutes reviewing the mistakes they keep repeating. In high-cutoff exams like WBPSC Clerkship, reducing silly errors from 10 to 3 is often easier than learning 20 new chapters.',
+          'Build your score in three predictable pillars: aim for high accuracy in Arithmetic (25+/30) by mastering ratio, percentage, profit-loss, time-work, and simple interest first. Lock your English basics with fixed prepositions, voice, narration, and vocabulary PYQs.',
+          'Finally, keep a thin mistake notebook. After every mock on this portal, filter by "Incorrect" and write only the exact rule or formula you missed — nothing else. Re-read that single notebook every Sunday morning.'
+        ]
+      },
+      {
+        id: 'blog-ssc-mock-method',
+        title: 'The 3-Pass Mock Test Method for SSC CGL Tier-I',
+        category: 'Mock Tips',
+        readTime: '4 min read',
+        date: 'Dec 18, 2026',
+        excerpt: 'Stop getting stuck on one 3-minute geometry question. Here is the exact pacing rhythm to attempt 80+ cleanly.',
+        content: [
+          'Pass 1 (First 20 minutes): Sweep through GK and English in under 15–18 minutes total. Answer everything you know immediately and never over-guess on unfamiliar static facts.',
+          'Pass 2 (Next 25 minutes): Attack Reasoning and easy Arithmetic. Mark lengthy puzzles or multi-step trigonometry items for review so your momentum stays intact.',
+          'Pass 3 (Last 15 minutes): Return only to marked questions with the highest payoff probability. Track your section-wise time chart after every attempt to spot where minutes leak.'
+        ]
+      },
+      {
+        id: 'blog-revision-system',
+        title: 'Why 1-Page Short Notes Beat 400-Page PDFs Before Exams',
+        category: 'Study System',
+        readTime: '3 min read',
+        date: 'Dec 12, 2026',
+        excerpt: 'Telegram groups are packed with huge files you never finish. Use active recall, tight formula cards, and scheduled Sundays.',
+        content: [
+          'Downloading a 500-question PDF feels productive, but passive reading rarely sticks under exam pressure. Instead, study one micro-topic, close the note, and test yourself with 6–8 timed questions.',
+          'Use the Bookmark feature in the Notes tab to keep a lean "Final Week Stack" of no more than 10 cards. When exam dates approach, your revision stays calm, crisp, and repeatable.'
+        ]
+      }
+    ];
+
+    const PDF_LIBRARY = [
+      {
+        id: 'pdf-quant-50',
+        title: 'Quant Formula & Shortcut Handbook (Sample Pack)',
+        exam: 'SSC CGL',
+        category: 'Formula Sheet',
+        pages: '18 Pages',
+        size: '2.1 MB',
+        downloads: 1840,
+        summary: 'Covers Percentage, Profit & Loss, SI/CI, Ratio, Time-Work, TSD, and Mensuration formulas with worked examples.'
+      },
+      {
+        id: 'pdf-wb-static-gk',
+        title: 'West Bengal Static GK One-Liner Revision',
+        exam: 'WBPSC',
+        category: 'GK Pack',
+        pages: '24 Pages',
+        size: '2.8 MB',
+        downloads: 2410,
+        summary: 'Rivers, districts, national parks, GI tags, folk dances, and historical milestones of West Bengal.'
+      },
+      {
+        id: 'pdf-eng-vocab',
+        title: 'Top 200 PYQ Idioms & One-Word Substitutions',
+        exam: 'SSC CGL',
+        category: 'English Pack',
+        pages: '14 Pages',
+        size: '1.4 MB',
+        downloads: 1520,
+        summary: 'High-frequency repeated vocabulary items organized alphabetically with concise meanings.'
+      },
+      {
+        id: 'pdf-wbcs-timeline',
+        title: 'Modern Indian History Timeline (1757–1947)',
+        exam: 'WBCS',
+        category: 'PYQ Compilation',
+        pages: '12 Pages',
+        size: '1.9 MB',
+        downloads: 1190,
+        summary: 'Chronological sheet of Acts, Governors-General, Sessions, and freedom movements for fast pre-exam scanning.'
+      },
+      {
+        id: 'pdf-polity-articles',
+        title: 'Essential Constitutional Articles & Amendments',
+        exam: 'RRB',
+        category: 'GK Pack',
+        pages: '10 Pages',
+        size: '1.1 MB',
+        downloads: 980,
+        summary: 'Compact table covering Articles 1–395 highlights, Schedules 1–12, and landmark Amendments.'
+      },
+      {
+        id: 'pdf-reasoning-rules',
+        title: 'Reasoning Speed Patterns (Series, Coding, Syllogism)',
+        exam: 'SSC CGL',
+        category: 'Formula Sheet',
+        pages: '16 Pages',
+        size: '1.7 MB',
+        downloads: 1340,
+        summary: 'Number-letter position charts, clock/calendar formulas, and Venn diagram quick rules.'
+      }
+    ];
+
+    const EXAM_NOTIFICATIONS = [
+      {
+        id: 'alert-ssc-cgl-2026',
+        title: 'SSC CGL Examination Cycle — Portal Tracker',
+        board: 'Staff Selection Commission (SSC)',
+        exam: 'SSC CGL',
+        status: 'Upcoming',
+        vacancies: 'Check official notice',
+        lastDate: 'Update via official portal',
+        updated: 'Sample Alert',
+        summary: 'Central Group B & C recruitment cycle. Keep Tier-I mock schedule steady and watch ssc.gov.in for the official notification PDF and final vacancy table.',
+        officialUrl: 'https://ssc.gov.in'
+      },
+      {
+        id: 'alert-wbpsc-clerkship',
+        title: 'WBPSC Clerkship Recruitment & Exam Updates',
+        board: 'West Bengal PSC (WBPSC)',
+        exam: 'WBPSC',
+        status: 'Application Open',
+        vacancies: 'Check official notice',
+        lastDate: 'Verify on psc.wb.gov.in',
+        updated: 'Sample Alert',
+        summary: 'State secretariat, directorate, and regional office clerical recruitment. Monitor the official WBPSC notice board for Part-I/Part-II schedule and admit card links.',
+        officialUrl: 'https://psc.wb.gov.in'
+      },
+      {
+        id: 'alert-wbcs-exec',
+        title: 'WBCS (Executive) Examination Notification',
+        board: 'West Bengal PSC (WBPSC)',
+        exam: 'WBCS',
+        status: 'Upcoming',
+        vacancies: 'Check official notice',
+        lastDate: 'Verify on psc.wb.gov.in',
+        updated: 'Sample Alert',
+        summary: 'West Bengal Civil Service Prelims & Mains cycle covering Groups A, B, C, and D. Stay updated on syllabus notes and official application windows.',
+        officialUrl: 'https://psc.wb.gov.in'
+      },
+      {
+        id: 'alert-rrb-ntpc',
+        title: 'RRB NTPC Graduate & UG Level Alerts',
+        board: 'Railway Recruitment Board (RRB)',
+        exam: 'RRB',
+        status: 'Admit Card',
+        vacancies: 'Check official notice',
+        lastDate: 'Verify on regional RRB',
+        updated: 'Sample Alert',
+        summary: 'Check RRB Kolkata and respective regional portals for city intimation slips, CBT-I exam dates, and official mock links.',
+        officialUrl: 'https://indianrailways.gov.in'
+      },
+      {
+        id: 'alert-wbsetcl-oe',
+        title: 'WBSETCL Office Executive / Technical Updates',
+        board: 'WBSETCL',
+        exam: 'WB State',
+        status: 'Exam Date Out',
+        vacancies: 'Check official notice',
+        lastDate: 'Verify on wbsetcl.in',
+        updated: 'Sample Alert',
+        summary: 'State electricity transmission company recruitment updates. Review CBT syllabus, admit card instructions, and document verification lists directly on the official site.',
+        officialUrl: 'https://www.wbsetcl.in'
+      }
+    ];
+
+    // =========================================================================
+    // RUNTIME STATE
+    // =========================================================================
+    let currentView = 'home';
+    let homeFilter = 'All';
+    let mockFilter = 'All';
+    let notesFilter = 'All';
+    let notesQuery = '';
+    let blogFilter = 'All';
+    let pdfFilter = 'All';
+    let pdfQuery = '';
+    let alertFilter = 'All';
+    let accountTab = 'overview';
+
+    // Active Mock Engine State
+    let activeMock = null;
+    let mockTimerId = null;
+    let mockState = {
+      currentIndex: 0,
+      remainingSec: 0,
+      totalSec: 0,
+      answers: {}, // qIndex: optionIndex
+      marked: {},  // qIndex: boolean
+      visited: { 0: true }
+    };
+
+    // Active Analysis View State
+    let currentAttempt = null;
+    let reviewFilter = 'all';
+    let analysisCharts = [];
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      if (store.theme === 'dark') root.classList.add('dark');
+      else root.classList.remove('dark');
+    }
+
+    function toggleTheme() {
+      store.theme = store.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveStore();
+      updateIcons();
+      if (currentView === 'analysis' && currentAttempt) {
+        renderAnalysisCharts(currentAttempt);
+      }
+      showToast(store.theme === 'dark' ? 'Obsidian Dark skin active' : 'Editorial Light skin active', 'info');
+    }
+
+    function updateIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = type === 'error'
+        ? 'bg-crimson text-white'
+        : type === 'info'
+          ? 'bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900'
+          : 'bg-emeraldbrand text-white';
+      el.className = `${bg} px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg flex items-center gap-2 pointer-events-auto fade-in`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : type === 'info' ? 'sparkles' : 'check-circle-2'}" class="w-3.5 h-3.5 shrink-0"></i><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      updateIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function openModal(title, htmlContent, maxWidthClass = 'max-w-2xl') {
+      const overlay = document.getElementById('modalOverlay');
+      const panel = document.getElementById('modalPanel');
+      panel.className = `relative z-10 w-full ${maxWidthClass} max-h-[88vh] overflow-y-auto bg-[color:var(--surface)] border border-subtle rounded-2xl shadow-2xl fade-in`;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      updateIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function destroyCharts() {
+      analysisCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+      analysisCharts = [];
+    }
+
+    function clearMockTimer() {
+      if (mockTimerId) {
+        clearInterval(mockTimerId);
+        mockTimerId = null;
+      }
+    }
+
+    function syncHeaderAccount() {
+      const avatar = document.getElementById('headerAvatar');
+      const label = document.getElementById('headerUserName');
+      const initials = (store.user.name || 'A').trim().charAt(0).toUpperCase();
+      if (avatar) avatar.textContent = store.user.signedIn ? initials : 'G';
+      if (label) label.textContent = store.user.signedIn ? store.user.name.split(' ')[0] : 'Sign In';
+    }
+
+    function updateNavHighlights() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const v = btn.dataset.view;
+        const active = v === currentView || (currentView === 'analysis' && v === 'mocks') || (currentView === 'take-mock' && v === 'mocks');
+        btn.className = `nav-link px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${active ? 'nav-pill-active' : 'text-muted hover:text-[color:var(--text)]'}`;
+      });
+      document.querySelectorAll('.btm-nav').forEach(btn => {
+        const v = btn.dataset.view;
+        const active = v === currentView || ((currentView === 'analysis' || currentView === 'take-mock') && v === 'mocks');
+        btn.className = `btm-nav flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold gap-0.5 transition-colors ${active ? 'text-cobalt bg-cobalt/10' : 'text-muted'}`;
+      });
+      document.querySelectorAll('.mobile-nav-item').forEach(btn => {
+        const active = btn.dataset.view === currentView;
+        btn.className = `mobile-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-left transition-colors ${active ? 'bg-cobalt/10 text-cobalt font-semibold' : 'hover:bg-[color:var(--surface-muted)]'}`;
+      });
+    }
+
+    function navigate(view) {
+      if (currentView === 'take-mock' && view !== 'take-mock') {
+        clearMockTimer();
+      }
+      if (view !== 'analysis') {
+        destroyCharts();
+      }
+      currentView = view;
+      updateNavHighlights();
+      document.getElementById('mobileDrawer').classList.add('hidden');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function statusBadgeClass(status) {
+      if (status === 'Application Open') return 'bg-emeraldbrand/12 text-emeraldbrand border border-emeraldbrand/25';
+      if (status === 'Admit Card') return 'bg-cobalt/12 text-cobalt border border-cobalt/25';
+      if (status === 'Exam Date Out') return 'bg-crimson/12 text-crimson border border-crimson/25';
+      return 'bg-[color:var(--surface-muted)] text-muted border border-subtle';
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      if (currentView === 'home') root.innerHTML = viewHome();
+      else if (currentView === 'mocks') root.innerHTML = viewMocks();
+      else if (currentView === 'take-mock') root.innerHTML = viewTakeMock();
+      else if (currentView === 'analysis') root.innerHTML = viewAnalysis();
+      else if (currentView === 'notes') root.innerHTML = viewNotes();
+      else if (currentView === 'blog') root.innerHTML = viewBlog();
+      else if (currentView === 'pdfs') root.innerHTML = viewPdfs();
+      else if (currentView === 'notifications') root.innerHTML = viewNotifications();
+      else if (currentView === 'account') root.innerHTML = viewAccount();
+
+      bindViewEvents();
+      updateIcons();
+      if (currentView === 'analysis' && currentAttempt) {
+        renderAnalysisCharts(currentAttempt);
+      }
+    }
+
+    // =========================================================================
+    // VIEW: HOME
+    // =========================================================================
+    function viewHome() {
+      const filters = ['All', 'SSC CGL', 'WBPSC', 'WBCS', 'RRB'];
+      const filteredMocks = homeFilter === 'All' ? MOCK_TESTS : MOCK_TESTS.filter(m => m.exam === homeFilter);
+      const latestAttempt = store.attempts[0];
+      const totalBookmarks = store.bookmarks.notes.length + store.bookmarks.blogs.length + store.bookmarks.alerts.length;
+
+      return `
+      <div class="fade-in space-y-10">
+        <!-- Hero -->
+        <section class="relative overflow-hidden rounded-3xl border border-subtle bg-[color:var(--surface)] p-6 sm:p-10 lg:p-12">
+          <div class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full bg-cobalt/10 blur-3xl"></div>
+          <div class="pointer-events-none absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-emeraldbrand/10 blur-3xl"></div>
+          <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-muted border border-subtle text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldbrand animate-pulse"></span>
+                <span>100% Free Preparation Portal · Built for Desktop & Mobile</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
+                Prepare smarter.<br />
+                <span class="text-cobalt">Mocks, Notes &amp; Alerts</span><br class="hidden sm:inline" /> in one calm space.
+              </h1>
+              <p class="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+                Minimal, distraction-free hub for SSC CGL, WBPSC Clerkship, WBCS, and RRB aspirants. Take timed mocks with instant negative-marking analysis, save crisp formula notes, download PDFs, and track exam alerts.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button data-go="mocks" class="px-5 py-3 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-2 shadow-sm">
+                  <i data-lucide="play" class="w-4 h-4"></i> Start Free Mock
+                </button>
+                <button data-go="notifications" class="px-5 py-3 rounded-xl border border-subtle bg-[color:var(--surface)] text-sm font-semibold hover:border-cobalt/50 transition-colors flex items-center gap-2">
+                  <i data-lucide="bell-ring" class="w-4 h-4 text-crimson"></i> Exam Notifications
+                </button>
+                <button data-go="pdfs" class="px-5 py-3 rounded-xl border border-subtle bg-[color:var(--surface)] text-sm font-semibold hover:border-cobalt/50 transition-colors flex items-center gap-2">
+                  <i data-lucide="file-down" class="w-4 h-4 text-cobalt"></i> Free PDFs
+                </button>
+              </div>
+            </div>
+
+            <!-- Obsidian Spotlight Card -->
+            <div class="lg:col-span-4 rounded-2xl bg-obsidian-900 text-white p-5 sm:p-6 shadow-xl border border-white/10 space-y-4">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+                <span>YOUR PROGRESS</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-zinc-200">${escapeHtml(store.user.targetExam)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <div class="text-2xl font-extrabold">${store.attempts.length}</div>
+                  <div class="text-[11px] text-zinc-400">Mocks Taken</div>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <div class="text-2xl font-extrabold">${store.completedNotes.length}/${STUDY_NOTES.length}</div>
+                  <div class="text-[11px] text-zinc-400">Notes Read</div>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <div class="text-2xl font-extrabold">${totalBookmarks}</div>
+                  <div class="text-[11px] text-zinc-400">Saved Items</div>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                  <div class="text-2xl font-extrabold">${latestAttempt ? latestAttempt.accuracy + '%' : '—'}</div>
+                  <div class="text-[11px] text-zinc-400">Last Accuracy</div>
+                </div>
+              </div>
+              ${latestAttempt ? `
+                <button data-open-attempt="${latestAttempt.id}" class="w-full py-2.5 rounded-xl bg-cobalt hover:bg-blue-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                  <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> View Last Analysis
+                </button>
+              ` : `
+                <button data-start-mock="${MOCK_TESTS[0].id}" class="w-full py-2.5 rounded-xl bg-cobalt hover:bg-blue-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i> Try WBPSC Mini Mock
+                </button>
+              `}
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Stats Strip -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <button data-go="mocks" class="surface-card rounded-2xl p-4 text-left flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-xl bg-cobalt/10 text-cobalt flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-5 h-5"></i></span>
+            <div><div class="font-bold text-lg leading-tight">${MOCK_TESTS.length}</div><div class="text-xs text-muted">Free Mock Tests</div></div>
+          </button>
+          <button data-go="notes" class="surface-card rounded-2xl p-4 text-left flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-xl bg-emeraldbrand/10 text-emeraldbrand flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+            <div><div class="font-bold text-lg leading-tight">${STUDY_NOTES.length}</div><div class="text-xs text-muted">Revision Notes</div></div>
+          </button>
+          <button data-go="pdfs" class="surface-card rounded-2xl p-4 text-left flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></span>
+            <div><div class="font-bold text-lg leading-tight">${PDF_LIBRARY.length}</div><div class="text-xs text-muted">Free Study PDFs</div></div>
+          </button>
+          <button data-go="notifications" class="surface-card rounded-2xl p-4 text-left flex items-center gap-3.5">
+            <span class="w-10 h-10 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0"><i data-lucide="bell" class="w-5 h-5"></i></span>
+            <div><div class="font-bold text-lg leading-tight">${EXAM_NOTIFICATIONS.length}</div><div class="text-xs text-muted">Exam Alerts</div></div>
+          </button>
+        </section>
+
+        <!-- Featured Mocks with Exam Filter -->
+        <section class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight">Featured Mock Tests</h2>
+              <p class="text-xs text-muted mt-0.5">Timed CBT interface with instant charts & solution review.</p>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              ${filters.map(f => `
+                <button data-home-filter="${f}" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${homeFilter === f ? 'nav-pill-active border-transparent' : 'border-subtle bg-[color:var(--surface)] text-muted hover:text-[color:var(--text)]'}">${f}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            ${filteredMocks.slice(0, 4).map(m => renderMockCard(m)).join('')}
+          </div>
+        </section>
+
+        <!-- Dual Column: Latest Notifications & Quick Notes -->
+        <section class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-bold tracking-tight">Exam Notification Board</h2>
+              <button data-go="notifications" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <div class="space-y-2.5">
+              ${EXAM_NOTIFICATIONS.slice(0, 4).map(a => `
+                <button data-open-alert="${a.id}" class="surface-card w-full rounded-2xl p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap mb-1">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
+                      <span class="text-[11px] text-muted font-medium">${escapeHtml(a.exam)}</span>
+                    </div>
+                    <div class="font-semibold text-sm truncate">${escapeHtml(a.title)}</div>
+                    <div class="text-xs text-muted mt-0.5">${escapeHtml(a.board)}</div>
+                  </div>
+                  <div class="text-xs font-semibold text-cobalt shrink-0 flex items-center gap-1">Details <i data-lucide="chevron-right" class="w-4 h-4"></i></div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-bold tracking-tight">Crisp Notes & Blog</h2>
+              <button data-go="notes" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1">All notes <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <div class="space-y-2.5">
+              ${STUDY_NOTES.slice(0, 3).map(n => `
+                <button data-open-note="${n.id}" class="surface-card w-full rounded-2xl p-4 text-left">
+                  <div class="flex items-center justify-between text-[11px] text-muted mb-1">
+                    <span class="font-semibold text-emeraldbrand">${escapeHtml(n.subject)} · ${escapeHtml(n.exam)}</span>
+                    <span>${escapeHtml(n.readTime)}</span>
+                  </div>
+                  <div class="font-semibold text-sm">${escapeHtml(n.title)}</div>
+                  <div class="text-xs text-muted mt-1 line-clamp-2">${escapeHtml(n.summary)}</div>
+                </button>
+              `).join('')}
+              <button data-go="blog" class="surface-card w-full rounded-2xl p-3.5 text-left flex items-center justify-between bg-[color:var(--surface-muted)]">
+                <div class="flex items-center gap-2.5 text-xs font-semibold">
+                  <i data-lucide="newspaper" class="w-4 h-4 text-cobalt"></i>
+                  Read Strategy & Preparation Guides
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderMockCard(m) {
+      const prev = store.attempts.find(a => a.mockId === m.id);
+      return `
+      <div class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cobalt/10 text-cobalt">${escapeHtml(m.exam)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold surface-muted text-muted">${escapeHtml(m.category)}</span>
+            </div>
+            <span class="text-[11px] font-semibold ${m.difficulty === 'High' ? 'text-crimson' : m.difficulty === 'Easy' ? 'text-emeraldbrand' : 'text-amber-600 dark:text-amber-400'}">${escapeHtml(m.difficulty)}</span>
+          </div>
+          <h3 class="font-bold text-base leading-snug">${escapeHtml(m.title)}</h3>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed">${escapeHtml(m.description)}</p>
+        </div>
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted pt-3 border-t border-subtle">
+            <span class="flex items-center gap-1"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i> ${m.questions.length} Qs</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${m.durationMin} mins</span>
+            <span class="flex items-center gap-1"><i data-lucide="award" class="w-3.5 h-3.5"></i> +${m.marksPerQ} / −${m.negative}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-start-mock="${m.id}" class="flex-1 py-2.5 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-xs font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> ${prev ? 'Re-Attempt' : 'Start Test'}
+            </button>
+            ${prev ? `
+              <button data-open-attempt="${prev.id}" class="px-3.5 py-2.5 rounded-xl border border-subtle text-xs font-semibold hover:border-cobalt/50 transition-colors flex items-center gap-1">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-cobalt"></i> ${prev.score}/${prev.maxScore}
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    // =========================================================================
+    // VIEW: MOCKS CATALOG
+    // =========================================================================
+    function viewMocks() {
+      const filters = ['All', 'SSC CGL', 'WBPSC', 'WBCS', 'RRB'];
+      const list = mockFilter === 'All' ? MOCK_TESTS : MOCK_TESTS.filter(m => m.exam === mockFilter);
+      return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Mock Tests with Analysis</h1>
+            <p class="text-sm text-muted mt-1">Real exam timer, question palette, negative marking, and instant section-wise breakdown.</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${filters.map(f => `
+              <button data-mock-filter="${f}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${mockFilter === f ? 'nav-pill-active border-transparent' : 'border-subtle bg-[color:var(--surface)] text-muted hover:text-[color:var(--text)]'}">${f}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          ${list.map(m => renderMockCard(m)).join('')}
+        </div>
+        ${store.attempts.length ? `
+          <div class="surface-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-base">Your Recent Attempts</h2>
+              <button data-go="account" class="text-xs font-semibold text-cobalt hover:underline">Full History</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs min-w-[480px]">
+                <thead>
+                  <tr class="text-muted border-b border-subtle">
+                    <th class="py-2 font-semibold">Test</th>
+                    <th class="py-2 font-semibold">Score</th>
+                    <th class="py-2 font-semibold">Accuracy</th>
+                    <th class="py-2 font-semibold">Time</th>
+                    <th class="py-2 text-right font-semibold">Report</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[color:var(--border)]">
+                  ${store.attempts.slice(0, 5).map(a => `
+                    <tr>
+                      <td class="py-3 font-medium pr-3">${escapeHtml(a.mockTitle)}</td>
+                      <td class="py-3 font-bold">${a.score} / ${a.maxScore}</td>
+                      <td class="py-3"><span class="px-2 py-0.5 rounded-full bg-emeraldbrand/10 text-emeraldbrand font-semibold">${a.accuracy}%</span></td>
+                      <td class="py-3 text-muted">${formatTime(a.timeTakenSec)}</td>
+                      <td class="py-3 text-right"><button data-open-attempt="${a.id}" class="text-cobalt font-semibold hover:underline">Analyze</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+      </div>`;
+    }
+
+    // =========================================================================
+    // VIEW: LIVE CBT MOCK ENGINE
+    // =========================================================================
+    function startMock(mockId) {
+      const mock = MOCK_TESTS.find(m => m.id === mockId);
+      if (!mock) return;
+      activeMock = mock;
+      mockState = {
+        currentIndex: 0,
+        remainingSec: mock.durationMin * 60,
+        totalSec: mock.durationMin * 60,
+        answers: {},
+        marked: {},
+        visited: { 0: true }
+      };
+      clearMockTimer();
+      mockTimerId = setInterval(() => {
+        mockState.remainingSec--;
+        const timerEl = document.getElementById('liveMockTimer');
+        if (timerEl) {
+          timerEl.textContent = formatTime(mockState.remainingSec);
+          if (mockState.remainingSec <= 60) timerEl.classList.add('text-crimson');
+        }
+        if (mockState.remainingSec <= 0) {
+          clearMockTimer();
+          showToast('Time is up! Auto-submitting your test.', 'info');
+          finalizeMock();
+        }
+      }, 1000);
+      navigate('take-mock');
+    }
+
+    function viewTakeMock() {
+      if (!activeMock) return viewMocks();
+      const q = activeMock.questions[mockState.currentIndex];
+      const answeredCount = Object.keys(mockState.answers).length;
+      const markedCount = Object.values(mockState.marked).filter(Boolean).length;
+
+      return `
+      <div class="fade-in space-y-5">
+        <!-- Sticky test bar -->
+        <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-semibold text-cobalt">${escapeHtml(activeMock.exam)} · ${escapeHtml(q.section)}</div>
+            <h1 class="font-bold text-sm sm:text-base">${escapeHtml(activeMock.title)}</h1>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-3 py-1.5 rounded-xl surface-muted font-mono font-bold text-sm flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-4 h-4"></i>
+              <span id="liveMockTimer">${formatTime(mockState.remainingSec)}</span>
+            </div>
+            <button id="promptSubmitMockBtn" class="px-4 py-2 rounded-xl bg-emeraldbrand text-white text-xs font-semibold hover:opacity-90">Submit Test</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Question Area -->
+          <div class="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-h-[380px]">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between text-xs text-muted pb-3 border-b border-subtle">
+                <span class="font-bold text-[color:var(--text)]">Question ${mockState.currentIndex + 1} of ${activeMock.questions.length}</span>
+                <span>+${activeMock.marksPerQ} correct · −${activeMock.negative} wrong</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium leading-relaxed">${escapeHtml(q.text)}</p>
+              <div class="space-y-2.5">
+                ${q.options.map((opt, idx) => {
+                  const selected = mockState.answers[mockState.currentIndex] === idx;
+                  return `
+                    <button data-select-opt="${idx}" class="w-full p-3.5 rounded-xl border text-left text-sm flex items-center gap-3 transition-all ${selected ? 'border-cobalt bg-cobalt/10 font-semibold' : 'border-subtle hover:border-cobalt/40'}">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-cobalt text-white' : 'surface-muted text-muted'}">${String.fromCharCode(65 + idx)}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-6 mt-6 border-t border-subtle">
+              <div class="flex items-center gap-2">
+                <button id="clearRespBtn" class="px-3 py-2 rounded-xl border border-subtle text-xs font-semibold text-muted hover:text-[color:var(--text)]">Clear</button>
+                <button id="markReviewBtn" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-colors ${mockState.marked[mockState.currentIndex] ? 'border-amber-500 bg-amber-500/12 text-amber-600 dark:text-amber-400' : 'border-subtle text-muted hover:text-[color:var(--text)]'}">
+                  ${mockState.marked[mockState.currentIndex] ? 'Unmark Review' : 'Mark for Review'}
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="prevQBtn" ${mockState.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl border border-subtle text-xs font-semibold disabled:opacity-40">Prev</button>
+                ${mockState.currentIndex < activeMock.questions.length - 1 ? `
+                  <button id="nextQBtn" class="px-5 py-2 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-xs font-semibold">Next →</button>
+                ` : `
+                  <button id="finishQBtn" class="px-5 py-2 rounded-xl bg-emeraldbrand text-white text-xs font-semibold">Review & Submit</button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <!-- Palette -->
+          <div class="lg:col-span-4 surface-card rounded-2xl p-5 space-y-4 h-fit">
+            <div class="font-bold text-sm">Question Palette</div>
+            <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-4 gap-2">
+              ${activeMock.questions.map((_, i) => {
+                const isCurr = i === mockState.currentIndex;
+                const isAns = mockState.answers[i] !== undefined;
+                const isMark = !!mockState.marked[i];
+                let cls = 'surface-muted text-muted border-subtle';
+                if (isAns && isMark) cls = 'bg-amber-500 text-white border-amber-500';
+                else if (isMark) cls = 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40';
+                else if (isAns) cls = 'bg-emeraldbrand text-white border-emeraldbrand';
+                if (isCurr) cls += ' ring-2 ring-cobalt ring-offset-1';
+                return `<button data-jump-q="${i}" class="h-10 rounded-xl border text-xs font-bold transition-all ${cls}">${i + 1}</button>`;
+              }).join('')}
+            </div>
+            <div class="pt-3 border-t border-subtle grid grid-cols-2 gap-2 text-[11px] text-muted">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emeraldbrand"></span> Answered (${answeredCount})</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-500/70"></span> Marked (${markedCount})</div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded surface-muted border border-subtle"></span> Unanswered (${activeMock.questions.length - answeredCount})</div>
+            </div>
+            <button id="exitMockBtn" class="w-full py-2 rounded-xl border border-subtle text-xs font-semibold text-crimson hover:bg-crimson/5">Exit Test</button>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function openSubmitConfirmModal() {
+      const answered = Object.keys(mockState.answers).length;
+      const total = activeMock.questions.length;
+      const skipped = total - answered;
+      openModal('Submit Mock Test?', `
+        <div class="space-y-4">
+          <p class="text-sm text-muted">Ready to lock your answers and generate your full score & accuracy analysis?</p>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl surface-muted p-3"><div class="text-xl font-bold">${total}</div><div class="text-[11px] text-muted">Total</div></div>
+            <div class="rounded-xl bg-emeraldbrand/10 p-3"><div class="text-xl font-bold text-emeraldbrand">${answered}</div><div class="text-[11px] text-emeraldbrand">Answered</div></div>
+            <div class="rounded-xl bg-crimson/10 p-3"><div class="text-xl font-bold text-crimson">${skipped}</div><div class="text-[11px] text-crimson">Skipped</div></div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button id="cancelSubmitBtn" class="px-4 py-2 rounded-xl border border-subtle text-xs font-semibold">Back to Test</button>
+            <button id="confirmSubmitBtn" class="px-5 py-2 rounded-xl bg-emeraldbrand text-white text-xs font-semibold">Submit & Analyze</button>
+          </div>
+        </div>
+      `, 'max-w-md');
+      document.getElementById('cancelSubmitBtn').addEventListener('click', closeModal);
+      document.getElementById('confirmSubmitBtn').addEventListener('click', () => {
+        closeModal();
+        finalizeMock();
+      });
+    }
+
+    function finalizeMock() {
+      clearMockTimer();
+      const mock = activeMock;
+      if (!mock) return;
+      let correct = 0, wrong = 0, skipped = 0;
+      const sectionMap = {};
+
+      mock.questions.forEach((q, idx) => {
+        if (!sectionMap[q.section]) sectionMap[q.section] = { section: q.section, total: 0, correct: 0, wrong: 0, skipped: 0 };
+        sectionMap[q.section].total++;
+        const userAns = mockState.answers[idx];
+        if (userAns === undefined) {
+          skipped++;
+          sectionMap[q.section].skipped++;
+        } else if (userAns === q.answer) {
+          correct++;
+          sectionMap[q.section].correct++;
+        } else {
+          wrong++;
+          sectionMap[q.section].wrong++;
+        }
+      });
+
+      const rawScore = (correct * mock.marksPerQ) - (wrong * mock.negative);
+      const score = Math.round(rawScore * 100) / 100;
+      const maxScore = mock.questions.length * mock.marksPerQ;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const timeTakenSec = Math.max(1, mockState.totalSec - mockState.remainingSec);
+
+      const attempt = {
+        id: 'att-' + Date.now(),
+        mockId: mock.id,
+        mockTitle: mock.title,
+        exam: mock.exam,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        score, maxScore, correct, wrong, skipped, accuracy, timeTakenSec,
+        marksPerQ: mock.marksPerQ,
+        negative: mock.negative,
+        answers: { ...mockState.answers },
+        sectionStats: Object.values(sectionMap)
+      };
+
+      store.attempts.unshift(attempt);
+      saveStore();
+      currentAttempt = attempt;
+      reviewFilter = 'all';
+      navigate('analysis');
+    }
+
+    // =========================================================================
+    // VIEW: MOCK ANALYSIS
+    // =========================================================================
+    function viewAnalysis() {
+      const a = currentAttempt;
+      if (!a) return viewMocks();
+      const mock = MOCK_TESTS.find(m => m.id === a.mockId);
+      const qs = mock ? mock.questions : [];
+      const pct = a.maxScore > 0 ? Math.max(0, Math.round((a.score / a.maxScore) * 100)) : 0;
+
+      const filteredQs = qs.map((q, idx) => {
+        const ua = a.answers[idx];
+        const status = ua === undefined ? 'skipped' : (ua === q.answer ? 'correct' : 'wrong');
+        return { q, idx, ua, status };
+      }).filter(item => reviewFilter === 'all' ? true : item.status === reviewFilter);
+
+      return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <button data-go="mocks" class="text-xs font-semibold text-cobalt flex items-center gap-1 mb-1 hover:underline"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Mocks</button>
+            <h1 class="text-2xl font-extrabold tracking-tight">Performance Analysis</h1>
+            <p class="text-xs text-muted">${escapeHtml(a.mockTitle)} · ${escapeHtml(a.date)}</p>
+          </div>
+          <button data-start-mock="${a.mockId}" class="px-4 py-2.5 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-xs font-semibold flex items-center gap-1.5 self-start sm:self-auto">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Re-Attempt Test
+          </button>
+        </div>
+
+        <!-- Score Summary KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="col-span-2 lg:col-span-1 rounded-2xl bg-obsidian-900 text-white p-5 border border-white/10">
+            <div class="text-[11px] font-semibold text-zinc-400">FINAL SCORE</div>
+            <div class="text-3xl font-extrabold mt-1">${a.score}<span class="text-sm font-medium text-zinc-400"> / ${a.maxScore}</span></div>
+            <div class="text-xs text-emerald-400 mt-1 font-semibold">${pct}% Score</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[11px] text-muted font-semibold">ACCURACY</div>
+            <div class="text-2xl font-extrabold text-cobalt mt-1">${a.accuracy}%</div>
+            <div class="text-[11px] text-muted mt-0.5">${a.correct + a.wrong} attempted</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[11px] text-muted font-semibold">CORRECT</div>
+            <div class="text-2xl font-extrabold text-emeraldbrand mt-1">${a.correct}</div>
+            <div class="text-[11px] text-muted mt-0.5">+${a.correct * a.marksPerQ} marks</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[11px] text-muted font-semibold">INCORRECT</div>
+            <div class="text-2xl font-extrabold text-crimson mt-1">${a.wrong}</div>
+            <div class="text-[11px] text-muted mt-0.5">−${(a.wrong * a.negative).toFixed(2)} marks</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4">
+            <div class="text-[11px] text-muted font-semibold">TIME TAKEN</div>
+            <div class="text-2xl font-extrabold mt-1">${formatTime(a.timeTakenSec)}</div>
+            <div class="text-[11px] text-muted mt-0.5">${a.skipped} skipped</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="surface-card rounded-2xl p-5">
+            <h2 class="font-bold text-sm mb-3">Answer Breakdown</h2>
+            <div class="relative h-64">
+              <canvas id="chartBreakdown"></canvas>
+            </div>
+          </div>
+          <div class="surface-card rounded-2xl p-5">
+            <h2 class="font-bold text-sm mb-3">Section-Wise Accuracy (%)</h2>
+            <div class="relative h-64">
+              <canvas id="chartSections"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solution Review -->
+        <div class="surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-subtle">
+            <h2 class="font-bold text-base">Solution Review</h2>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${[
+                ['all', `All (${qs.length})`],
+                ['wrong', `Incorrect (${a.wrong})`],
+                ['correct', `Correct (${a.correct})`],
+                ['skipped', `Skipped (${a.skipped})`]
+              ].map(([key, label]) => `
+                <button data-review-filter="${key}" class="px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${reviewFilter === key ? 'nav-pill-active border-transparent' : 'border-subtle text-muted'}">${label}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="space-y-4">
+            ${filteredQs.length ? filteredQs.map(({ q, idx, ua, status }) => `
+              <div class="rounded-xl border border-subtle p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-muted">Q${idx + 1} · ${escapeHtml(q.section)}</span>
+                  <span class="px-2 py-0.5 rounded-full ${status === 'correct' ? 'bg-emeraldbrand/12 text-emeraldbrand' : status === 'wrong' ? 'bg-crimson/12 text-crimson' : 'surface-muted text-muted'}">
+                    ${status === 'correct' ? 'Correct' : status === 'wrong' ? 'Incorrect' : 'Skipped'}
+                  </span>
+                </div>
+                <p class="text-sm font-medium">${escapeHtml(q.text)}</p>
+                <div class="grid sm:grid-cols-2 gap-2 text-xs">
+                  ${q.options.map((opt, oi) => {
+                    const isCorrect = oi === q.answer;
+                    const isUser = oi === ua;
+                    let cls = 'surface-muted text-muted border-transparent';
+                    if (isCorrect) cls = 'bg-emeraldbrand/12 text-emeraldbrand border-emeraldbrand/30 font-semibold';
+                    else if (isUser && !isCorrect) cls = 'bg-crimson/12 text-crimson border-crimson/30 font-semibold';
+                    return `<div class="px-3 py-2 rounded-lg border ${cls}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}${isCorrect ? ' ✓' : (isUser ? ' (You)' : '')}</div>`;
+                  }).join('')}
+                </div>
+                <div class="text-xs leading-relaxed p-3 rounded-lg bg-cobalt/5 border border-cobalt/15">
+                  <span class="font-bold text-cobalt">Solution: </span>${escapeHtml(q.explanation)}
+                </div>
+              </div>
+            `).join('') : `<div class="text-center py-8 text-xs text-muted">No questions match this filter.</div>`}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderAnalysisCharts(a) {
+      destroyCharts();
+      const isDark = store.theme === 'dark';
+      const labelColor = isDark ? '#D4D4D8' : '#3F3F46';
+      const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+
+      const ctx1 = document.getElementById('chartBreakdown');
+      if (ctx1 && window.Chart) {
+        analysisCharts.push(new Chart(ctx1, {
+          type: 'doughnut',
+          data: {
+            labels: ['Correct', 'Incorrect', 'Skipped'],
+            datasets: [{
+              data: [a.correct, a.wrong, a.skipped],
+              backgroundColor: ['#059669', '#C41E2A', isDark ? '#3F3F46' : '#D4D4D8'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { position: 'bottom', labels: { color: labelColor, font: { family: 'Inter', size: 12 } } }
+            }
+          }
+        }));
+      }
+
+      const ctx2 = document.getElementById('chartSections');
+      if (ctx2 && window.Chart) {
+        const labels = a.sectionStats.map(s => s.section);
+        const accs = a.sectionStats.map(s => {
+          const att = s.correct + s.wrong;
+          return att > 0 ? Math.round((s.correct / att) * 100) : 0;
+        });
+        analysisCharts.push(new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Accuracy %',
+              data: accs,
+              backgroundColor: '#2563EB',
+              borderRadius: 8,
+              maxBarThickness: 42
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { color: labelColor }, grid: { color: gridColor } },
+              x: { ticks: { color: labelColor }, grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        }));
+      }
+    }
+
+    // =========================================================================
+    // VIEW: STUDY NOTES
+    // =========================================================================
+    function viewNotes() {
+      const subjects = ['All', 'Quant', 'WB Special', 'Polity', 'English', 'History'];
+      const list = STUDY_NOTES.filter(n => {
+        const matchSub = notesFilter === 'All' || n.subject === notesFilter;
+        const q = notesQuery.trim().toLowerCase();
+        const matchQ = !q || n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.exam.toLowerCase().includes(q);
+        return matchSub && matchQ;
+      });
+      return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Study Notes</h1>
+            <p class="text-sm text-muted mt-1">Minimal high-yield revision sheets. Bookmark favorites to your Account.</p>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="notesSearchInput" value="${escapeHtml(notesQuery)}" placeholder="Filter notes..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-subtle bg-[color:var(--surface)] text-xs outline-none focus:border-cobalt" />
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          ${subjects.map(s => `
+            <button data-notes-filter="${s}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ${notesFilter === s ? 'nav-pill-active border-transparent' : 'border-subtle bg-[color:var(--surface)] text-muted'}">${s}</button>
+          `).join('')}
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${list.length ? list.map(n => {
+            const saved = store.bookmarks.notes.includes(n.id);
+            const done = store.completedNotes.includes(n.id);
+            return `
+            <div class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldbrand/12 text-emeraldbrand">${escapeHtml(n.subject)}</span>
+                  <button data-toggle-bookmark-note="${n.id}" class="p-1.5 rounded-lg hover:bg-[color:var(--surface-muted)] ${saved ? 'text-cobalt' : 'text-muted'}" title="Bookmark note">
+                    <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+                <h3 class="font-bold text-base leading-snug">${escapeHtml(n.title)}</h3>
+                <p class="text-xs text-muted mt-1.5 leading-relaxed">${escapeHtml(n.summary)}</p>
+                <div class="mt-3 px-3 py-2 rounded-xl surface-muted text-[11px] font-semibold text-[color:var(--text)]">${escapeHtml(n.keyFormula)}</div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-subtle">
+                <span class="text-[11px] text-muted flex items-center gap-1">${done ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emeraldbrand"></i> Completed' : escapeHtml(n.readTime) + ' · ' + escapeHtml(n.exam)}</span>
+                <button data-open-note="${n.id}" class="text-xs font-semibold text-cobalt hover:underline">Read Note →</button>
+              </div>
+            </div>`;
+          }).join('') : `<div class="col-span-full text-center py-12 text-sm text-muted">No notes match your search.</div>`}
+        </div>
+      </div>`;
+    }
+
+    function openNoteModal(noteId) {
+      const n = STUDY_NOTES.find(x => x.id === noteId);
+      if (!n) return;
+      const done = store.completedNotes.includes(n.id);
+      const saved = store.bookmarks.notes.includes(n.id);
+      openModal(n.title, `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-emeraldbrand/12 text-emeraldbrand font-semibold">${escapeHtml(n.subject)}</span>
+            <span class="px-2.5 py-0.5 rounded-full surface-muted text-muted font-medium">${escapeHtml(n.exam)}</span>
+            <span class="text-muted">${escapeHtml(n.readTime)} · Updated ${escapeHtml(n.updated)}</span>
+          </div>
+          <div class="p-4 rounded-xl bg-cobalt/8 border border-cobalt/20">
+            <div class="text-[10px] font-bold text-cobalt uppercase tracking-wider mb-1">Key Takeaway / Formula</div>
+            <div class="text-sm font-bold">${escapeHtml(n.keyFormula)}</div>
+          </div>
+          <div class="space-y-4">
+            ${n.sections.map(sec => `
+              <div>
+                <h4 class="font-bold text-sm mb-1">${escapeHtml(sec.heading)}</h4>
+                <p class="text-sm text-muted leading-relaxed">${escapeHtml(sec.body)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-subtle">
+            <button id="modalBookmarkNoteBtn" class="px-4 py-2 rounded-xl border border-subtle text-xs font-semibold flex items-center gap-1.5 ${saved ? 'text-cobalt border-cobalt/40 bg-cobalt/5' : ''}">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? 'fill-current' : ''}"></i> ${saved ? 'Bookmarked' : 'Bookmark'}
+            </button>
+            <button id="modalCompleteNoteBtn" class="px-5 py-2 rounded-xl text-xs font-semibold ${done ? 'surface-muted text-emeraldbrand' : 'bg-emeraldbrand text-white'}">
+              ${done ? '✓ Marked Complete' : 'Mark as Completed'}
+            </button>
+          </div>
+        </div>
+      `);
+      document.getElementById('modalBookmarkNoteBtn').addEventListener('click', () => {
+        toggleArrayItem(store.bookmarks.notes, n.id);
+        saveStore();
+        openNoteModal(n.id);
+        if (currentView === 'notes') render();
+      });
+      document.getElementById('modalCompleteNoteBtn').addEventListener('click', () => {
+        toggleArrayItem(store.completedNotes, n.id);
+        saveStore();
+        showToast(store.completedNotes.includes(n.id) ? 'Marked as completed!' : 'Moved back to unread');
+        openNoteModal(n.id);
+        if (currentView === 'notes') render();
+      });
+    }
+
+    // =========================================================================
+    // VIEW: BLOG
+    // =========================================================================
+    function viewBlog() {
+      const cats = ['All', 'Strategy', 'Mock Tips', 'Study System'];
+      const list = blogFilter === 'All' ? BLOG_POSTS : BLOG_POSTS.filter(b => b.category === blogFilter);
+      return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Blog & Strategy Guides</h1>
+            <p class="text-sm text-muted mt-1">Practical preparation essays, mock-test frameworks, and exam calm tips.</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${cats.map(c => `
+              <button data-blog-filter="${c}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ${blogFilter === c ? 'nav-pill-active border-transparent' : 'border-subtle bg-[color:var(--surface)] text-muted'}">${c}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          ${list.map(b => {
+            const saved = store.bookmarks.blogs.includes(b.id);
+            return `
+            <article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-3">
+                  <span class="px-2 py-0.5 rounded-full bg-cobalt/10 text-cobalt font-semibold">${escapeHtml(b.category)}</span>
+                  <span class="text-muted">${escapeHtml(b.date)}</span>
+                </div>
+                <h3 class="font-bold text-lg leading-snug">${escapeHtml(b.title)}</h3>
+                <p class="text-xs text-muted mt-2 leading-relaxed">${escapeHtml(b.excerpt)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-subtle">
+                <button data-toggle-bookmark-blog="${b.id}" class="text-xs font-semibold flex items-center gap-1 ${saved ? 'text-cobalt' : 'text-muted hover:text-[color:var(--text)]'}">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? 'fill-current' : ''}"></i> ${saved ? 'Saved' : 'Save'}
+                </button>
+                <button data-open-blog="${b.id}" class="text-xs font-semibold text-cobalt hover:underline">Read Article →</button>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    function openBlogModal(blogId) {
+      const b = BLOG_POSTS.find(x => x.id === blogId);
+      if (!b) return;
+      openModal(b.title, `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2 text-xs text-muted">
+            <span class="px-2 py-0.5 rounded-full bg-cobalt/10 text-cobalt font-semibold">${escapeHtml(b.category)}</span>
+            <span>${escapeHtml(b.date)} · ${escapeHtml(b.readTime)}</span>
+          </div>
+          <div class="space-y-3.5 text-sm leading-7 text-[color:var(--text)]">
+            ${b.content.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+          </div>
+          <div class="pt-4 border-t border-subtle flex justify-end">
+            <button id="copyBlogLinkBtn" class="px-4 py-2 rounded-xl surface-muted text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copy Channel Handle
+            </button>
+          </div>
+        </div>
+      `);
+      document.getElementById('copyBlogLinkBtn').addEventListener('click', () => {
+        copyText('@cglseeker · https://t.me/cglseeker');
+      });
+    }
+
+    // =========================================================================
+    // VIEW: PDF LIBRARY
+    // =========================================================================
+    function viewPdfs() {
+      const cats = ['All', 'Formula Sheet', 'GK Pack', 'English Pack', 'PYQ Compilation'];
+      const list = PDF_LIBRARY.filter(p => {
+        const matchCat = pdfFilter === 'All' || p.category === pdfFilter;
+        const q = pdfQuery.trim().toLowerCase();
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.exam.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Free PDF Library</h1>
+            <p class="text-sm text-muted mt-1">Instant study packs for offline revision. Connect your Google Drive / Telegram links when publishing live.</p>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="pdfSearchInput" value="${escapeHtml(pdfQuery)}" placeholder="Search PDFs..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-subtle bg-[color:var(--surface)] text-xs outline-none focus:border-cobalt" />
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          ${cats.map(c => `
+            <button data-pdf-filter="${c}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ${pdfFilter === c ? 'nav-pill-active border-transparent' : 'border-subtle bg-[color:var(--surface)] text-muted'}">${c}</button>
+          `).join('')}
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${list.map(p => {
+            const downloaded = store.downloadedPdfs.includes(p.id);
+            return `
+            <div class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-10 h-10 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold surface-muted text-muted">${escapeHtml(p.exam)}</span>
+                </div>
+                <h3 class="font-bold text-sm leading-snug">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-muted mt-1.5 leading-relaxed">${escapeHtml(p.summary)}</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-[11px] text-muted pt-3 border-t border-subtle">
+                  <span>${escapeHtml(p.pages)} · ${escapeHtml(p.size)}</span>
+                  <span>${(p.downloads + (downloaded ? 1 : 0)).toLocaleString()} saves</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button data-download-pdf="${p.id}" class="flex-1 py-2.5 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-xs font-semibold hover:opacity-90 flex items-center justify-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> ${downloaded ? 'Download Again' : 'Download Free'}
+                  </button>
+                  <button data-preview-pdf="${p.id}" class="px-3 py-2.5 rounded-xl border border-subtle text-xs font-semibold hover:border-cobalt/50" title="Preview summary">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    function downloadSamplePdf(pdfId) {
+      const p = PDF_LIBRARY.find(x => x.id === pdfId);
+      if (!p) return;
+      if (!store.downloadedPdfs.includes(p.id)) {
+        store.downloadedPdfs.push(p.id);
+        saveStore();
+      }
+      const content = `GOVT JOB SEEKER (@cglseeker) — Free Study Pack\n================================================\nTitle: ${p.title}\nExam: ${p.exam}\nCategory: ${p.category}\nLength: ${p.pages} (${p.size})\n\nOverview:\n${p.summary}\n\nNote: This is a downloadable starter summary generated inside the free portal demo.\nReplace with your Google Drive / Telegram PDF URL (t.me/cglseeker) when publishing live.\n`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${p.id}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Starter summary downloaded! Link real PDFs in data config.');
+      if (currentView === 'pdfs') render();
+    }
+
+    // =========================================================================
+    // VIEW: EXAM NOTIFICATIONS
+    // =========================================================================
+    function viewNotifications() {
+      const statuses = ['All', 'Application Open', 'Admit Card', 'Exam Date Out', 'Upcoming'];
+      const list = alertFilter === 'All' ? EXAM_NOTIFICATIONS : EXAM_NOTIFICATIONS.filter(a => a.status === alertFilter);
+      return `
+      <div class="fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Exam Notifications</h1>
+            <p class="text-sm text-muted mt-1">Central & West Bengal recruitment alerts. Save reminders to your Account and always verify official portals.</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            ${statuses.map(s => `
+              <button data-alert-filter="${s}" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ${alertFilter === s ? 'nav-pill-active border-transparent' : 'border-subtle bg-[color:var(--surface)] text-muted'}">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${list.map(a => {
+            const saved = store.bookmarks.alerts.includes(a.id);
+            return `
+            <div class="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
+                  <span class="text-xs font-semibold text-cobalt">${escapeHtml(a.exam)}</span>
+                  <span class="text-[11px] text-muted">· ${escapeHtml(a.updated)}</span>
+                </div>
+                <h3 class="font-bold text-base">${escapeHtml(a.title)}</h3>
+                <p class="text-xs text-muted leading-relaxed">${escapeHtml(a.summary)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button data-toggle-bookmark-alert="${a.id}" class="px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 ${saved ? 'border-cobalt bg-cobalt/10 text-cobalt' : 'border-subtle hover:border-cobalt/50'}">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? 'fill-current' : ''}"></i> ${saved ? 'Saved' : 'Save Alert'}
+                </button>
+                <button data-open-alert="${a.id}" class="px-4 py-2 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-xs font-semibold">Details</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    function openAlertModal(alertId) {
+      const a = EXAM_NOTIFICATIONS.find(x => x.id === alertId);
+      if (!a) return;
+      openModal(a.title, `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${statusBadgeClass(a.status)}">${escapeHtml(a.status)}</span>
+            <span class="text-xs text-muted font-medium">${escapeHtml(a.board)}</span>
+          </div>
+          <p class="text-sm leading-relaxed text-[color:var(--text)]">${escapeHtml(a.summary)}</p>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl surface-muted"><div class="text-muted mb-0.5">Vacancies</div><div class="font-bold">${escapeHtml(a.vacancies)}</div></div>
+            <div class="p-3 rounded-xl surface-muted"><div class="text-muted mb-0.5">Important Date</div><div class="font-bold">${escapeHtml(a.lastDate)}</div></div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-subtle">
+            <a href="${escapeHtml(a.officialUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1">
+              Official Board Website <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <button id="modalCloseAlertBtn" class="px-4 py-2 rounded-xl surface-muted text-xs font-semibold">Done</button>
+          </div>
+        </div>
+      `, 'max-w-lg');
+      document.getElementById('modalCloseAlertBtn').addEventListener('click', closeModal);
+    }
+
+    // =========================================================================
+    // VIEW: ACCOUNT & SETTINGS
+    // =========================================================================
+    function viewAccount() {
+      const savedNotes = STUDY_NOTES.filter(n => store.bookmarks.notes.includes(n.id));
+      const savedBlogs = BLOG_POSTS.filter(b => store.bookmarks.blogs.includes(b.id));
+      const savedAlerts = EXAM_NOTIFICATIONS.filter(a => store.bookmarks.alerts.includes(a.id));
+
+      return `
+      <div class="fade-in space-y-6">
+        <div class="surface-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-cobalt text-white text-2xl font-extrabold flex items-center justify-center shrink-0">
+              ${escapeHtml((store.user.name || 'A').charAt(0).toUpperCase())}
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(store.user.signedIn ? store.user.name : 'Guest Aspirant')}</h1>
+              <div class="text-xs text-muted mt-0.5">${store.user.signedIn ? escapeHtml(store.user.email || 'Free local account') : 'Create your free profile to save progress locally on this device.'}</div>
+              <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emeraldbrand/12 text-emeraldbrand text-[11px] font-bold">Target: ${escapeHtml(store.user.targetExam)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="editProfileBtn" class="px-4 py-2.5 rounded-xl bg-obsidian-900 dark:bg-white text-white dark:text-obsidian-900 text-xs font-semibold">${store.user.signedIn ? 'Edit Profile' : 'Sign In / Create Free Account'}</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex items-center gap-6 border-b border-subtle overflow-x-auto no-scrollbar">
+          ${[
+            ['overview', 'Overview'],
+            ['history', `Attempts (${store.attempts.length})`],
+            ['saved', `Saved (${savedNotes.length + savedBlogs.length + savedAlerts.length})`],
+            ['settings', 'Skin & Settings']
+          ].map(([key, label]) => `
+            <button data-acc-tab="${key}" class="tab-underline pb-3 text-xs sm:text-sm font-semibold whitespace-nowrap ${accountTab === key ? 'active text-cobalt' : 'text-muted hover:text-[color:var(--text)]'}">${label}</button>
+          `).join('')}
+        </div>
+
+        ${accountTab === 'overview' ? `
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="surface-card rounded-2xl p-5"><div class="text-xs text-muted">Mocks Completed</div><div class="text-3xl font-extrabold mt-1">${store.attempts.length}</div></div>
+            <div class="surface-card rounded-2xl p-5"><div class="text-xs text-muted">Avg Accuracy</div><div class="text-3xl font-extrabold text-cobalt mt-1">${store.attempts.length ? Math.round(store.attempts.reduce((s, a) => s + a.accuracy, 0) / store.attempts.length) + '%' : '—'}</div></div>
+            <div class="surface-card rounded-2xl p-5"><div class="text-xs text-muted">Notes Completed</div><div class="text-3xl font-extrabold text-emeraldbrand mt-1">${store.completedNotes.length}/${STUDY_NOTES.length}</div></div>
+            <div class="surface-card rounded-2xl p-5"><div class="text-xs text-muted">PDFs Downloaded</div><div class="text-3xl font-extrabold mt-1">${store.downloadedPdfs.length}</div></div>
+          </div>
+        ` : ''}
+
+        ${accountTab === 'history' ? `
+          <div class="surface-card rounded-2xl p-5">
+            ${store.attempts.length ? `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs min-w-[500px]">
+                  <thead>
+                    <tr class="text-muted border-b border-subtle">
+                      <th class="py-2 font-semibold">Mock Test</th>
+                      <th class="py-2 font-semibold">Date</th>
+                      <th class="py-2 font-semibold">Score</th>
+                      <th class="py-2 font-semibold">Accuracy</th>
+                      <th class="py-2 text-right font-semibold">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[color:var(--border)]">
+                    ${store.attempts.map(a => `
+                      <tr>
+                        <td class="py-3 font-semibold pr-3">${escapeHtml(a.mockTitle)}</td>
+                        <td class="py-3 text-muted">${escapeHtml(a.date)}</td>
+                        <td class="py-3 font-bold">${a.score} / ${a.maxScore}</td>
+                        <td class="py-3 text-emeraldbrand font-semibold">${a.accuracy}%</td>
+                        <td class="py-3 text-right"><button data-open-attempt="${a.id}" class="text-cobalt font-semibold hover:underline">Open Analysis</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : `<div class="text-center py-10 text-sm text-muted">You haven’t attempted a mock test yet. Start one from the Mocks tab!</div>`}
+          </div>
+        ` : ''}
+
+        ${accountTab === 'saved' ? `
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="surface-card rounded-2xl p-5 space-y-2.5">
+              <div class="font-bold text-sm">Saved Notes (${savedNotes.length})</div>
+              ${savedNotes.length ? savedNotes.map(n => `<button data-open-note="${n.id}" class="w-full text-left p-2.5 rounded-xl surface-muted text-xs font-medium hover:text-cobalt">${escapeHtml(n.title)}</button>`).join('') : `<p class="text-xs text-muted">No saved notes yet.</p>`}
+            </div>
+            <div class="surface-card rounded-2xl p-5 space-y-2.5">
+              <div class="font-bold text-sm">Saved Blog Posts (${savedBlogs.length})</div>
+              ${savedBlogs.length ? savedBlogs.map(b => `<button data-open-blog="${b.id}" class="w-full text-left p-2.5 rounded-xl surface-muted text-xs font-medium hover:text-cobalt">${escapeHtml(b.title)}</button>`).join('') : `<p class="text-xs text-muted">No saved articles yet.</p>`}
+            </div>
+            <div class="surface-card rounded-2xl p-5 space-y-2.5">
+              <div class="font-bold text-sm">Saved Exam Alerts (${savedAlerts.length})</div>
+              ${savedAlerts.length ? savedAlerts.map(a => `<button data-open-alert="${a.id}" class="w-full text-left p-2.5 rounded-xl surface-muted text-xs font-medium hover:text-cobalt">${escapeHtml(a.title)}</button>`).join('') : `<p class="text-xs text-muted">No saved alerts yet.</p>`}
+            </div>
+          </div>
+        ` : ''}
+
+        ${accountTab === 'settings' ? `
+          <div class="surface-card rounded-2xl p-6 space-y-5 max-w-2xl">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm">Premium Site Skin</div>
+                <div class="text-xs text-muted">Switch between Editorial Light (#F8F8F5) and Obsidian Dark (#09090B).</div>
+              </div>
+              <button id="settingsThemeBtn" class="px-4 py-2 rounded-xl border border-subtle text-xs font-semibold">
+                ${store.theme === 'dark' ? 'Switch to Light' : 'Switch to Dark'}
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-subtle">
+              <div>
+                <div class="font-bold text-sm">Export Study Progress</div>
+                <div class="text-xs text-muted">Backup your attempts, bookmarks, and profile as JSON.</div>
+              </div>
+              <button id="exportDataBtn" class="px-4 py-2 rounded-xl surface-muted text-xs font-semibold">Export JSON</button>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-subtle">
+              <div>
+                <div class="font-bold text-sm text-crimson">Reset Local Data</div>
+                <div class="text-xs text-muted">Clear all saved mock history, notes progress, and profile info.</div>
+              </div>
+              <button id="resetDataBtn" class="px-4 py-2 rounded-xl border border-crimson/40 text-crimson text-xs font-semibold hover:bg-crimson/5">Reset</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>`;
+    }
+
+    function openProfileModal() {
+      openModal(store.user.signedIn ? 'Edit Profile' : 'Create Free Account', `
+        <form id="profileForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Full Name</label>
+            <input name="name" value="${escapeHtml(store.user.signedIn ? store.user.name : '')}" required placeholder="e.g., Jayanta Das" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-[color:var(--bg)] text-sm outline-none focus:border-cobalt" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Email (optional, stored locally)</label>
+            <input name="email" type="email" value="${escapeHtml(store.user.email)}" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-[color:var(--bg)] text-sm outline-none focus:border-cobalt" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Primary Target Exam</label>
+            <select name="targetExam" class="w-full px-3.5 py-2.5 rounded-xl border border-subtle bg-[color:var(--bg)] text-sm outline-none focus:border-cobalt">
+              ${['SSC CGL', 'WBPSC Clerkship', 'WBCS', 'RRB NTPC', 'WB State'].map(ex => `<option value="${ex}" ${store.user.targetExam === ex ? 'selected' : ''}>${ex}</option>`).join('')}
+            </select>
+          </div>
+          <p class="text-[11px] text-muted">This free portal stores your account directly in your browser without requiring any paid server.</p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancelProfileBtn" class="px-4 py-2 rounded-xl border border-subtle text-xs font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-cobalt text-white text-xs font-semibold">Save Account</button>
+          </div>
+        </form>
+      `, 'max-w-md');
+      document.getElementById('cancelProfileBtn').addEventListener('click', closeModal);
+      document.getElementById('profileForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        store.user.signedIn = true;
+        store.user.name = (fd.get('name') || 'Aspirant').toString().trim();
+        store.user.email = (fd.get('email') || '').toString().trim();
+        store.user.targetExam = (fd.get('targetExam') || 'SSC CGL').toString();
+        saveStore();
+        syncHeaderAccount();
+        closeModal();
+        showToast('Account saved locally!');
+        render();
+      });
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function toggleArrayItem(arr, id) {
+      const i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1);
+      else arr.push(id);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard!'); } catch (e) {}
+      ta.remove();
+    }
+
+    function renderGlobalSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      const box = document.getElementById('globalSearchResults');
+      const items = [];
+      MOCK_TESTS.forEach(m => items.push({ type: 'Mock', title: m.title, sub: m.exam, action: () => startMock(m.id) }));
+      STUDY_NOTES.forEach(n => items.push({ type: 'Note', title: n.title, sub: n.subject, action: () => openNoteModal(n.id) }));
+      BLOG_POSTS.forEach(b => items.push({ type: 'Blog', title: b.title, sub: b.category, action: () => openBlogModal(b.id) }));
+      PDF_LIBRARY.forEach(p => items.push({ type: 'PDF', title: p.title, sub: p.exam, action: () => downloadSamplePdf(p.id) }));
+      EXAM_NOTIFICATIONS.forEach(a => items.push({ type: 'Alert', title: a.title, sub: a.status, action: () => openAlertModal(a.id) }));
+
+      const matches = q ? items.filter(it => it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q) || it.type.toLowerCase().includes(q)) : items.slice(0, 7);
+      if (!matches.length) {
+        box.innerHTML = `<div class="text-center py-8 text-xs text-muted">No matching items found.</div>`;
+        return;
+      }
+      box.innerHTML = matches.slice(0, 10).map((it, idx) => `
+        <button data-gs-idx="${idx}" class="w-full px-3 py-2.5 rounded-xl hover:bg-[color:var(--surface-muted)] flex items-center justify-between gap-3 text-left transition-colors">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">${escapeHtml(it.title)}</div>
+            <div class="text-[11px] text-muted">${escapeHtml(it.sub)}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-md surface-muted text-[10px] font-bold text-muted shrink-0">${it.type}</span>
+        </button>
+      `).join('');
+      box.querySelectorAll('[data-gs-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('searchOverlay').classList.add('hidden');
+          matches[Number(btn.dataset.gsIdx)].action();
+        });
+      });
+    }
+
+    // =========================================================================
+    // EVENT BINDING
+    // =========================================================================
+    function bindViewEvents() {
+      const root = document.getElementById('appRoot');
+
+      root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.go)));
+      root.querySelectorAll('[data-home-filter]').forEach(b => b.addEventListener('click', () => { homeFilter = b.dataset.homeFilter; render(); }));
+      root.querySelectorAll('[data-mock-filter]').forEach(b => b.addEventListener('click', () => { mockFilter = b.dataset.mockFilter; render(); }));
+      root.querySelectorAll('[data-notes-filter]').forEach(b => b.addEventListener('click', () => { notesFilter = b.dataset.notesFilter; render(); }));
+      root.querySelectorAll('[data-blog-filter]').forEach(b => b.addEventListener('click', () => { blogFilter = b.dataset.blogFilter; render(); }));
+      root.querySelectorAll('[data-pdf-filter]').forEach(b => b.addEventListener('click', () => { pdfFilter = b.dataset.pdfFilter; render(); }));
+      root.querySelectorAll('[data-alert-filter]').forEach(b => b.addEventListener('click', () => { alertFilter = b.dataset.alertFilter; render(); }));
+      root.querySelectorAll('[data-review-filter]').forEach(b => b.addEventListener('click', () => { reviewFilter = b.dataset.reviewFilter; render(); }));
+      root.querySelectorAll('[data-acc-tab]').forEach(b => b.addEventListener('click', () => { accountTab = b.dataset.accTab; render(); }));
+
+      root.querySelectorAll('[data-start-mock]').forEach(b => b.addEventListener('click', () => startMock(b.dataset.startMock)));
+      root.querySelectorAll('[data-open-attempt]').forEach(b => b.addEventListener('click', () => {
+        const found = store.attempts.find(x => x.id === b.dataset.openAttempt);
+        if (found) { currentAttempt = found; reviewFilter = 'all'; navigate('analysis'); }
+      }));
+
+      root.querySelectorAll('[data-open-note]').forEach(b => b.addEventListener('click', () => openNoteModal(b.dataset.openNote)));
+      root.querySelectorAll('[data-toggle-bookmark-note]').forEach(b => b.addEventListener('click', () => {
+        toggleArrayItem(store.bookmarks.notes, b.dataset.toggleBookmarkNote);
+        saveStore();
+        showToast(store.bookmarks.notes.includes(b.dataset.toggleBookmarkNote) ? 'Note saved' : 'Removed from saved', 'info');
+        render();
+      }));
+
+      root.querySelectorAll('[data-open-blog]').forEach(b => b.addEventListener('click', () => openBlogModal(b.dataset.openBlog)));
+      root.querySelectorAll('[data-toggle-bookmark-blog]').forEach(b => b.addEventListener('click', () => {
+        toggleArrayItem(store.bookmarks.blogs, b.dataset.toggleBookmarkBlog);
+        saveStore();
+        render();
+      }));
+
+      root.querySelectorAll('[data-download-pdf]').forEach(b => b.addEventListener('click', () => downloadSamplePdf(b.dataset.downloadPdf)));
+      root.querySelectorAll('[data-preview-pdf]').forEach(b => b.addEventListener('click', () => {
+        const p = PDF_LIBRARY.find(x => x.id === b.dataset.previewPdf);
+        if (!p) return;
+        openModal(p.title, `
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-xs text-muted">
+              <span class="px-2 py-0.5 rounded-full surface-muted font-semibold">${escapeHtml(p.exam)}</span>
+              <span>${escapeHtml(p.category)} · ${escapeHtml(p.pages)} · ${escapeHtml(p.size)}</span>
+            </div>
+            <p class="text-sm leading-relaxed">${escapeHtml(p.summary)}</p>
+            <div class="flex justify-end gap-2 pt-2 border-t border-subtle">
+              <button id="modalPdfDownloadBtn" class="px-5 py-2 rounded-xl bg-cobalt text-white text-xs font-semibold flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download Starter Pack</button>
+            </div>
+          </div>
+        `, 'max-w-lg');
+        document.getElementById('modalPdfDownloadBtn').addEventListener('click', () => {
+          closeModal();
+          downloadSamplePdf(p.id);
+        });
+      }));
+
+      root.querySelectorAll('[data-open-alert]').forEach(b => b.addEventListener('click', () => openAlertModal(b.dataset.openAlert)));
+      root.querySelectorAll('[data-toggle-bookmark-alert]').forEach(b => b.addEventListener('click', () => {
+        toggleArrayItem(store.bookmarks.alerts, b.dataset.toggleBookmarkAlert);
+        saveStore();
+        showToast(store.bookmarks.alerts.includes(b.dataset.toggleBookmarkAlert) ? 'Alert saved to Account' : 'Alert removed', 'info');
+        render();
+      }));
+
+      // Search inputs inside views
+      const nInput = document.getElementById('notesSearchInput');
+      if (nInput) {
+        nInput.addEventListener('input', e => {
+          notesQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const refreshed = document.getElementById('notesSearchInput');
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(pos, pos); }
+        });
+      }
+      const pInput = document.getElementById('pdfSearchInput');
+      if (pInput) {
+        pInput.addEventListener('input', e => {
+          pdfQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const refreshed = document.getElementById('pdfSearchInput');
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(pos, pos); }
+        });
+      }
+
+      // Live Mock Controls
+      root.querySelectorAll('[data-select-opt]').forEach(b => b.addEventListener('click', () => {
+        mockState.answers[mockState.currentIndex] = Number(b.dataset.selectOpt);
+        render();
+      }));
+      root.querySelectorAll('[data-jump-q]').forEach(b => b.addEventListener('click', () => {
+        mockState.currentIndex = Number(b.dataset.jumpQ);
+        mockState.visited[mockState.currentIndex] = true;
+        render();
+      }));
+      const clearBtn = document.getElementById('clearRespBtn');
+      if (clearBtn) clearBtn.addEventListener('click', () => { delete mockState.answers[mockState.currentIndex]; render(); });
+      const markBtn = document.getElementById('markReviewBtn');
+      if (markBtn) markBtn.addEventListener('click', () => { mockState.marked[mockState.currentIndex] = !mockState.marked[mockState.currentIndex]; render(); });
+      const prevBtn = document.getElementById('prevQBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (mockState.currentIndex > 0) { mockState.currentIndex--; render(); } });
+      const nextBtn = document.getElementById('nextQBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => { if (mockState.currentIndex < activeMock.questions.length - 1) { mockState.currentIndex++; render(); } });
+      const finishBtn = document.getElementById('finishQBtn');
+      if (finishBtn) finishBtn.addEventListener('click', openSubmitConfirmModal);
+      const submitTopBtn = document.getElementById('promptSubmitMockBtn');
+      if (submitTopBtn) submitTopBtn.addEventListener('click', openSubmitConfirmModal);
+      const exitBtn = document.getElementById('exitMockBtn');
+      if (exitBtn) exitBtn.addEventListener('click', () => { clearMockTimer(); activeMock = null; navigate('mocks'); });
+
+      // Account Controls
+      const editProf = document.getElementById('editProfileBtn');
+      if (editProf) editProf.addEventListener('click', openProfileModal);
+      const setThemeBtn = document.getElementById('settingsThemeBtn');
+      if (setThemeBtn) setThemeBtn.addEventListener('click', () => { toggleTheme(); render(); });
+      const exportBtn = document.getElementById('exportDataBtn');
+      if (exportBtn) exportBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'govt-job-seeker-backup.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Progress exported as JSON');
+      });
+      const resetBtn = document.getElementById('resetDataBtn');
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        openModal('Reset All Local Data?', `
+          <div class="space-y-4">
+            <p class="text-sm text-muted">This will clear your mock history, bookmarked notes, and profile from this browser.</p>
+            <div class="flex justify-end gap-2">
+              <button id="cancelResetBtn" class="px-4 py-2 rounded-xl border border-subtle text-xs font-semibold">Cancel</button>
+              <button id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-crimson text-white text-xs font-semibold">Clear Data</button>
+            </div>
+          </div>
+        `, 'max-w-sm');
+        document.getElementById('cancelResetBtn').addEventListener('click', closeModal);
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          store = loadStore();
+          applyTheme();
+          syncHeaderAccount();
+          closeModal();
+          showToast('Local data reset', 'info');
+          render();
+        });
+      });
+    }
+
+    // =========================================================================
+    // INIT SHELL LISTENERS
+    // =========================================================================
+    function init() {
+      applyTheme();
+      syncHeaderAccount();
+
+      document.getElementById('brandBtn').addEventListener('click', () => navigate('home'));
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.view));
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => drawer.classList.remove('hidden'));
+      document.getElementById('closeMobileDrawerBtn').addEventListener('click', () => drawer.classList.add('hidden'));
+      document.getElementById('mobileDrawerBackdrop').addEventListener('click', () => drawer.classList.add('hidden'));
+
+      // Modal close
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+
+      // Global Search
+      const searchOverlay = document.getElementById('searchOverlay');
+      const searchInput = document.getElementById('globalSearchInput');
+      document.getElementById('globalSearchBtn').addEventListener('click', () => {
+        searchOverlay.classList.remove('hidden');
+        renderGlobalSearch('');
+        setTimeout(() => searchInput.focus(), 50);
+      });
+      document.getElementById('closeSearchBtn').addEventListener('click', () => searchOverlay.classList.add('hidden'));
+      document.getElementById('searchBackdrop').addEventListener('click', () => searchOverlay.classList.add('hidden'));
+      searchInput.addEventListener('input', e => renderGlobalSearch(e.target.value));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeModal();
+          searchOverlay.classList.add('hidden');
+          drawer.classList.add('hidden');
+        }
+      });
+
+      updateNavHighlights();
+      render();
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
