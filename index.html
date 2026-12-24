@@ -2328,6 +2328,7 @@
     }
 
     function openProfileModal(step = 'input') {
+      if (step !== 'verify') step = 'input';
       if (step === 'input') clearOtpTimer();
       if (step === 'input') {
         const ch = otpSession.channel || 'mobile';
@@ -2694,7 +2695,7 @@
 
       // Account Controls
       const editProf = document.getElementById('editProfileBtn');
-      if (editProf) editProf.addEventListener('click', openProfileModal);
+      if (editProf) editProf.addEventListener('click', () => openProfileModal('input'));
       const setThemeBtn = document.getElementById('settingsThemeBtn');
       if (setThemeBtn) setThemeBtn.addEventListener('click', () => { toggleTheme(); render(); });
       const exportBtn = document.getElementById('exportDataBtn');
@@ -2765,7 +2766,13 @@
       document.getElementById('brandBtn').addEventListener('click', () => navigate('home'));
       document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
       document.querySelectorAll('[data-view]').forEach(btn => {
-        btn.addEventListener('click', () => navigate(btn.dataset.view));
+        btn.addEventListener('click', () => {
+          if (btn.id === 'accountNavBtn' && !store.user.signedIn) {
+            openProfileModal('input');
+            return;
+          }
+          navigate(btn.dataset.view);
+        });
       });
 
       // Mobile drawer
